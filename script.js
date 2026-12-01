@@ -23,9 +23,9 @@
         title: "Sign the petition in person",
         start: "2026-12-12T10:00:00-06:00",
         end: "2026-12-12T16:00:00-06:00",
-        timeLabel: "Saturday, December 12 · 10:00 a.m.–4:00 p.m.",
-        detail: "",
-        place: "Pool parking lot next to Cornerstone Park",
+        timeLabel: "Sat, Dec 12",
+        detail: "10 a.m.–4 p.m.",
+        place: "Cornerstone Park pool lot",
         address: "215 N. Center Street, Gardner, KS 66030",
         mapUrl: "",
         calendarNote: "",
@@ -35,9 +35,9 @@
         title: "Sign the petition in person",
         start: "2026-12-13T13:00:00-06:00",
         end: "2026-12-13T16:00:00-06:00",
-        timeLabel: "Sunday, December 13 · 1:00 p.m.–4:00 p.m.",
-        detail: "",
-        place: "Pool parking lot next to Cornerstone Park",
+        timeLabel: "Sun, Dec 13",
+        detail: "1–4 p.m.",
+        place: "Cornerstone Park pool lot",
         address: "215 N. Center Street, Gardner, KS 66030",
         mapUrl: "",
         calendarNote: "",
@@ -47,8 +47,8 @@
         title: "Sign the petition in person, until the meeting ends",
         start: "2026-12-15T18:40:00-06:00",
         end: "2026-12-15T21:00:00-06:00",
-        timeLabel: "Tuesday, December 15 · 6:40 p.m. until the meeting ends",
-        detail: "Planning Commission hearing starts at 7:00 p.m.",
+        timeLabel: "Tue, Dec 15",
+        detail: "6:40 p.m. until the meeting ends",
         place: "Gardner City Hall",
         address: "120 E. Main Street, Gardner, KS 66030",
         mapUrl: "",
@@ -503,11 +503,20 @@
       const address = String(session.address || "").trim();
       const detail = String(session.detail || "").trim();
       const mapUrl = signingMapUrl(session);
-      const locationText = [place, address].filter(Boolean).join(", ");
-      const location = locationText
+      const addressParts = address.split(",").map((part) => part.trim()).filter(Boolean);
+      const addressHtml = address
+        ? addressParts.length > 1
+          ? '<span class="signing-address">' + escapeHtml(addressParts[0]) + "</span>" +
+            '<span class="signing-address">' + escapeHtml(addressParts.slice(1).join(", ")) + "</span>"
+          : '<span class="signing-address">' + escapeHtml(address) + "</span>"
+        : "";
+      const locationInner =
+        (place ? '<span class="signing-place">' + escapeHtml(place) + "</span>" : "") +
+        addressHtml;
+      const location = locationInner
         ? mapUrl
-          ? '<p class="signing-where"><a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(locationText) + "</a></p>"
-          : '<p class="signing-where">' + escapeHtml(locationText) + "</p>"
+          ? '<p class="signing-where"><a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">' + locationInner + "</a></p>"
+          : '<p class="signing-where">' + locationInner + "</p>"
         : "";
       const id = escapeHtml(session.id || "petition-signing");
       return (
@@ -516,8 +525,8 @@
         (detail ? '<p class="signing-detail">' + escapeHtml(detail) + "</p>" : "") +
         location +
         '<div class="signing-actions">' +
-        '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + id + '">Apple Calendar</a>' +
-        '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>' +
+        '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + id + '" aria-label="Add to Apple Calendar">Apple</a>' +
+        '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer" aria-label="Add to Google Calendar">Google</a>' +
         "</div>" +
         "</li>"
       );

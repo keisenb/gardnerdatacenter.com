@@ -2130,9 +2130,9 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
-.signing-details { margin: 0.35rem 0 1.25rem; }
+.signing-details { margin: 0.2rem 0 1rem; }
 .signing-eligibility {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.65rem;
   font-weight: 700;
 }
 .signing-sessions {
@@ -2140,32 +2140,50 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.75rem;
-  max-width: 36rem;
+  gap: 0.65rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 800px) {
+  .signing-sessions { grid-template-columns: repeat(3, 1fr); }
 }
 .signing-session {
+  display: flex;
+  flex-direction: column;
   margin: 0;
-  padding: 0.95rem 1.05rem 1rem;
+  padding: 0.7rem 0.75rem 0.75rem;
   background: #fff;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
 }
 .signing-when {
-  margin: 0 0 0.2rem;
-  font-size: 1.05rem;
+  margin: 0;
+  font-size: 1rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 .signing-detail {
-  margin: 0 0 0.35rem;
+  margin: 0.1rem 0 0;
   color: var(--color-text-muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  line-height: 1.35;
 }
-.signing-where { margin: 0.35rem 0 0.8rem; font-size: 1rem; line-height: 1.4; }
-.signing-where a { color: var(--color-accent); font-weight: 700; border-bottom: 1px solid currentColor; }
-.signing-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.signing-where { margin: 0.4rem 0 0.65rem; font-size: 0.92rem; line-height: 1.35; }
+.signing-where a {
+  display: grid;
+  gap: 0.1rem;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.signing-address { font-weight: 600; }
+.signing-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; }
+.signing-actions .btn {
+  padding: 0.35rem 0.7rem;
+  font-size: 0.82rem;
+  white-space: nowrap;
+}
 .signing-more {
-  margin: 0.85rem 0 0;
+  margin: 0.65rem 0 0;
   color: var(--color-text-muted);
   font-size: 0.95rem;
 }
