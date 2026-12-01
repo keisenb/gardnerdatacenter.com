@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-12-01-signing" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-01-formfix" />
   <link rel="icon" type="image/png" href="logo.png?v=2026-05-03" />
 
   <!-- Privacy-friendly analytics by Plausible -->
@@ -95,30 +95,30 @@
     <section class="section section-light">
       <div class="container">
         <div class="action-block petition-request" id="cant-make-it">
-          <form id="petitionRequestForm" class="petition-form" novalidate>
+          <form id="petitionRequestForm" class="petition-form" method="post" action="/api/petition-request" novalidate>
             <div class="petition-hp" aria-hidden="true">
               <label for="petitionCompany">Company</label>
               <input id="petitionCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
             </div>
             <div class="petition-field">
               <label for="petitionName">Name</label>
-              <input id="petitionName" name="name" type="text" autocomplete="name" required maxlength="100" />
-              <p class="petition-error" data-error-for="name" hidden></p>
+              <input id="petitionName" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="petitionNameError" />
+              <p class="petition-error" id="petitionNameError" data-error-for="name" role="alert" hidden></p>
             </div>
             <div class="petition-field">
               <label for="petitionAddress">Property address</label>
-              <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" />
-              <p class="petition-error" data-error-for="address" hidden></p>
+              <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" aria-describedby="petitionAddressError" />
+              <p class="petition-error" id="petitionAddressError" data-error-for="address" role="alert" hidden></p>
             </div>
             <div class="petition-field">
               <label for="petitionPhone">Phone</label>
-              <input id="petitionPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" />
-              <p class="petition-error" data-error-for="phone" hidden></p>
+              <input id="petitionPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" aria-describedby="petitionPhoneError" />
+              <p class="petition-error" id="petitionPhoneError" data-error-for="phone" role="alert" hidden></p>
             </div>
             <div class="petition-field">
               <label for="petitionEmail">Email <span class="petition-optional">(optional)</span></label>
-              <input id="petitionEmail" name="email" type="email" autocomplete="email" maxlength="200" />
-              <p class="petition-error" data-error-for="email" hidden></p>
+              <input id="petitionEmail" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="petitionEmailError" />
+              <p class="petition-error" id="petitionEmailError" data-error-for="email" role="alert" hidden></p>
             </div>
             <div class="petition-field">
               <label for="petitionTime">Best time to reach you <span class="petition-optional">(optional)</span></label>

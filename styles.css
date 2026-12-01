@@ -2143,7 +2143,7 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   color: var(--color-text-muted);
 }
 .petition-request { margin-top: 2.5rem; }
-.petition-form {
+.petition-form:not([hidden]) {
   display: grid;
   gap: 1rem;
   max-width: 36rem;

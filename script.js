@@ -623,7 +623,9 @@
     const thanks = document.getElementById("petitionThanks");
     const formError = document.getElementById("petitionFormError");
     const showFieldError = (name, message) => {
+      const input = petitionForm.elements[name];
       const el = petitionForm.querySelector('[data-error-for="' + name + '"]');
+      if (input) input.setAttribute("aria-invalid", message ? "true" : "false");
       if (!el) return;
       if (message) {
         el.textContent = message;
@@ -644,21 +646,23 @@
         bestTime: (petitionForm.elements.bestTime.value || "").trim(),
         company: (petitionForm.elements.company.value || "").trim(),
       };
-      let invalid = false;
-      const required = [
-        ["name", "Enter your name."],
-        ["address", "Enter your property address."],
-        ["phone", "Enter a phone number."],
+      const phoneDigits = data.phone.replace(/\D/g, "");
+      let firstInvalid = "";
+      const checks = [
+        ["name", !data.name, "Enter your name."],
+        ["address", !data.address, "Enter your property address."],
+        ["phone", phoneDigits.length < 7 || phoneDigits.length > 15, phoneDigits.length ? "Enter a phone number with 7 to 15 digits." : "Enter a phone number."],
+        ["email", data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email), "Enter a valid email, or leave it blank."],
       ];
-      required.forEach(([key, message]) => {
-        const missing = !data[key];
-        showFieldError(key, missing ? message : "");
-        if (missing) invalid = true;
+      checks.forEach(([key, bad, message]) => {
+        showFieldError(key, bad ? message : "");
+        if (bad && !firstInvalid) firstInvalid = key;
       });
-      const emailBad = data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
-      showFieldError("email", emailBad ? "Enter a valid email, or leave it blank." : "");
-      if (emailBad) invalid = true;
-      if (invalid) return;
+      if (firstInvalid) {
+        const field = petitionForm.elements[firstInvalid];
+        if (field && typeof field.focus === "function") field.focus();
+        return;
+      }
       const button = petitionForm.querySelector('button[type="submit"]');
       if (button) button.disabled = true;
       try {
