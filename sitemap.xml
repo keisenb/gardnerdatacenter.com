@@ -8,9 +8,15 @@
   </url>
   <url>
     <loc>https://www.gardnerdatacenter.com/take-action</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.gardnerdatacenter.com/cant-make-it</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://www.gardnerdatacenter.com/representatives</loc>

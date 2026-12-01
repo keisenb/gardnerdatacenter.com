@@ -9,6 +9,20 @@
     name: "Say No to the Gardner Data Center",
   };
 
+  // In-person petition signing. Edit only this object.
+  // Leave start as "" until the date is known. Calendar links stay hidden until then.
+  // Fields: start, durationMinutes, parkName, address, mapUrl
+  const SIGNING_EVENT = {
+    id: "petition-signing",
+    title: "Sign the petition in person",
+    start: "",
+    durationMinutes: 120,
+    parkName: "",
+    address: "",
+    mapUrl: "",
+    description: "In-person signing for the Gardner petition to prohibit data centers.",
+  };
+
   // Petition link — the only place to set it.
   // Leave "" until a URL exists. To turn the petition on, paste one https URL
   // here. Every [data-petition-slot] then becomes a "Join the petition" link.
@@ -362,8 +376,78 @@
     });
   }
 
+  function signingMeeting() {
+    const start = String(SIGNING_EVENT.start || "").trim();
+    if (!start || Number.isNaN(new Date(start).getTime())) return null;
+    const place = [SIGNING_EVENT.parkName, SIGNING_EVENT.address]
+      .map((part) => String(part || "").trim())
+      .filter(Boolean)
+      .join(", ");
+    return {
+      id: SIGNING_EVENT.id || "petition-signing",
+      title: SIGNING_EVENT.title || "Sign the petition in person",
+      start: start,
+      durationMinutes: SIGNING_EVENT.durationMinutes || 120,
+      location: place,
+      description: SIGNING_EVENT.description || "In-person petition signing.",
+    };
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function hydrateSigningDetails() {
+    const root = document.getElementById("signingDetails");
+    if (!root) return;
+    const meeting = signingMeeting();
+    if (!meeting) {
+      root.innerHTML = '<p class="action-summary">In-person signing details coming soon</p>';
+      return;
+    }
+    const when = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    }).format(new Date(meeting.start));
+    const park = String(SIGNING_EVENT.parkName || "").trim();
+    const address = String(SIGNING_EVENT.address || "").trim();
+    const query = [park, address].filter(Boolean).join(", ");
+    const mapUrl =
+      String(SIGNING_EVENT.mapUrl || "").trim() ||
+      (query
+        ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query)
+        : "");
+    let where = "";
+    if (query) {
+      where = mapUrl
+        ? '<p class="signing-where"><a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(query) + "</a></p>"
+        : '<p class="signing-where">' + escapeHtml(query) + "</p>";
+    }
+    root.innerHTML =
+      '<p class="signing-when">' + escapeHtml(when) + "</p>" +
+      where +
+      '<p class="signing-cal-label">Add to calendar</p>' +
+      '<div class="timeline-actions timeline-calendar-actions">' +
+      '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + escapeHtml(meeting.id) + '">Apple Calendar</a>' +
+      '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + escapeHtml(meeting.id) + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>' +
+      "</div>";
+  }
+
   function wireIcsAndGcalLinks() {
-    const byId = Object.fromEntries(MEETINGS.map((m) => [m.id, m]));
+    const meetings = MEETINGS.slice();
+    const signing = signingMeeting();
+    if (signing) meetings.push(signing);
+    const byId = Object.fromEntries(meetings.map((m) => [m.id, m]));
     document.querySelectorAll("[data-gcal]").forEach((el) => {
       const id = el.getAttribute("data-gcal") || "";
       const m = byId[id];
@@ -413,6 +497,7 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       hydratePetitionSlots();
+      hydrateSigningDetails();
       hydrateTakeActionMeetingCallout();
       hydrateMeetingsTimelinePastState();
       buildBanner();
@@ -421,6 +506,7 @@
     });
   } else {
     hydratePetitionSlots();
+    hydrateSigningDetails();
     hydrateTakeActionMeetingCallout();
     hydrateMeetingsTimelinePastState();
     buildBanner();

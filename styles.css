@@ -2130,6 +2130,18 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
+.signing-details { margin: 0 0 1.25rem; }
+.signing-when,
+.signing-where { margin: 0 0 0.5rem; font-size: 1.05rem; }
+.signing-where a { color: var(--color-accent); font-weight: 700; border-bottom: 1px solid currentColor; }
+.signing-cal-label {
+  margin: 0.75rem 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
 .petition-request { margin-top: 2.5rem; }
 .petition-form {
   display: grid;
