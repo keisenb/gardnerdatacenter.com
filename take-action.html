@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-11-27-reps" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-01-petition" />
   <link rel="icon" type="image/png" href="logo.png?v=2026-05-03" />
 
   <!-- Privacy-friendly analytics by Plausible -->
@@ -122,6 +122,44 @@
           <p class="action-summary">Gardner residents can sign a petition to prohibit data centers in town. This must be signed in person.</p>
           <p><a class="btn btn-primary btn-large" href="https://www.facebook.com/groups/1553968829393597" target="_blank" rel="noopener noreferrer">Sign the petition</a></p>
         </div>
+
+        <div class="action-block petition-request" id="cant-make-it">
+          <h2>Can&rsquo;t make it to sign in person?</h2>
+          <p class="action-summary">Leave your name and number and we&rsquo;ll reach out about signing.</p>
+          <form id="petitionRequestForm" class="petition-form" novalidate>
+            <div class="petition-hp" aria-hidden="true">
+              <label for="petitionCompany">Company</label>
+              <input id="petitionCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="petition-field">
+              <label for="petitionName">Name</label>
+              <input id="petitionName" name="name" type="text" autocomplete="name" required maxlength="100" />
+              <p class="petition-error" data-error-for="name" hidden></p>
+            </div>
+            <div class="petition-field">
+              <label for="petitionAddress">Property address</label>
+              <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" />
+              <p class="petition-error" data-error-for="address" hidden></p>
+            </div>
+            <div class="petition-field">
+              <label for="petitionPhone">Phone</label>
+              <input id="petitionPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" />
+              <p class="petition-error" data-error-for="phone" hidden></p>
+            </div>
+            <div class="petition-field">
+              <label for="petitionEmail">Email <span class="petition-optional">(optional)</span></label>
+              <input id="petitionEmail" name="email" type="email" autocomplete="email" maxlength="200" />
+              <p class="petition-error" data-error-for="email" hidden></p>
+            </div>
+            <div class="petition-field">
+              <label for="petitionTime">Best time to reach you <span class="petition-optional">(optional)</span></label>
+              <input id="petitionTime" name="bestTime" type="text" maxlength="120" />
+            </div>
+            <p class="petition-form-error" id="petitionFormError" role="alert" hidden></p>
+            <button class="btn btn-primary btn-large" type="submit">Ask us to reach out</button>
+          </form>
+          <p class="petition-thanks" id="petitionThanks" hidden>Thanks. We&rsquo;ll reach out about signing.</p>
+        </div>
       </div>
     </section>
 
@@ -167,6 +205,6 @@
   </footer>
   <!-- END SHARED FOOTER -->
 
-  <script src="script.js?v=2026-11-27-mail" defer></script>
+  <script src="script.js?v=2026-12-01-petition" defer></script>
 </body>
 </html>

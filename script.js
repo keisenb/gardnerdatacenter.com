@@ -532,6 +532,68 @@
   // Each <a class="rep-mailto"> starts with a plain mailto:email href
   // (so right-click → copy email, and JS-disabled users still get a
   // working email link). On load, JS rewrites the href to add subject and body.
+  const petitionForm = document.getElementById("petitionRequestForm");
+  if (petitionForm) {
+    const thanks = document.getElementById("petitionThanks");
+    const formError = document.getElementById("petitionFormError");
+    const showFieldError = (name, message) => {
+      const el = petitionForm.querySelector('[data-error-for="' + name + '"]');
+      if (!el) return;
+      if (message) {
+        el.textContent = message;
+        el.hidden = false;
+      } else {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    };
+    petitionForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (formError) formError.hidden = true;
+      const data = {
+        name: (petitionForm.elements.name.value || "").trim(),
+        address: (petitionForm.elements.address.value || "").trim(),
+        phone: (petitionForm.elements.phone.value || "").trim(),
+        email: (petitionForm.elements.email.value || "").trim(),
+        bestTime: (petitionForm.elements.bestTime.value || "").trim(),
+        company: (petitionForm.elements.company.value || "").trim(),
+      };
+      let invalid = false;
+      const required = [
+        ["name", "Enter your name."],
+        ["address", "Enter your property address."],
+        ["phone", "Enter a phone number."],
+      ];
+      required.forEach(([key, message]) => {
+        const missing = !data[key];
+        showFieldError(key, missing ? message : "");
+        if (missing) invalid = true;
+      });
+      const emailBad = data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+      showFieldError("email", emailBad ? "Enter a valid email, or leave it blank." : "");
+      if (emailBad) invalid = true;
+      if (invalid) return;
+      const button = petitionForm.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      try {
+        const response = await fetch("/api/petition-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error("request failed");
+        petitionForm.hidden = true;
+        if (thanks) thanks.hidden = false;
+      } catch (_err) {
+        if (formError) {
+          formError.textContent = "Something went wrong. Please try again.";
+          formError.hidden = false;
+        }
+        if (button) button.disabled = false;
+      }
+    });
+  }
+
   document.querySelectorAll(".rep-mailto").forEach((a) => {
     const original = a.getAttribute("href") || "";
     if (!original.startsWith("mailto:")) return;
