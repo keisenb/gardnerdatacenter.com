@@ -2130,17 +2130,44 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
-.signing-details { margin: 0 0 1.25rem; }
-.signing-when,
-.signing-where { margin: 0 0 0.5rem; font-size: 1.05rem; }
-.signing-where a { color: var(--color-accent); font-weight: 700; border-bottom: 1px solid currentColor; }
-.signing-cal-label {
-  margin: 0.75rem 0 0.4rem;
-  font-size: 0.78rem;
+.signing-details { margin: 0.35rem 0 1.25rem; }
+.signing-eligibility {
+  margin: 0 0 0.85rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+.signing-sessions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+}
+.signing-session {
+  margin: 0;
+  padding: 0.95rem 1.05rem 1rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.signing-when {
+  margin: 0 0 0.2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.signing-detail {
+  margin: 0 0 0.35rem;
   color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+.signing-where { margin: 0.35rem 0 0.8rem; font-size: 1rem; line-height: 1.4; }
+.signing-where a { color: var(--color-accent); font-weight: 700; border-bottom: 1px solid currentColor; }
+.signing-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.signing-more {
+  margin: 0.85rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
 }
 .petition-request { margin-top: 2.5rem; }
 .petition-form:not([hidden]) {

@@ -10,17 +10,52 @@
   };
 
   // In-person petition signing. Edit only this object.
-  // Leave start as "" until the date is known. Calendar links stay hidden until then.
-  // Fields: start, durationMinutes, parkName, address, mapUrl
+  // Each session needs start (ISO 8601 with a Central offset) before its calendar buttons show.
+  // Leave sessions as [] to show "In-person signing details coming soon".
+  // Shared fields: eligibility, moreDates
+  // Session fields: id, title, start, end, timeLabel, detail, place, address, mapUrl, calendarNote
   const SIGNING_EVENT = {
-    id: "petition-signing",
-    title: "Sign the petition in person",
-    start: "",
-    durationMinutes: 120,
-    parkName: "",
-    address: "",
-    mapUrl: "",
-    description: "In-person signing for the Gardner petition to prohibit data centers.",
+    eligibility: "Who can sign: registered voters in Gardner",
+    moreDates: "More dates may be added after Dec 13 based on signature count.",
+    sessions: [
+      {
+        id: "signing-2026-12-12",
+        title: "Sign the petition in person",
+        start: "2026-12-12T10:00:00-06:00",
+        end: "2026-12-12T16:00:00-06:00",
+        timeLabel: "Saturday, December 12 · 10:00 a.m.–4:00 p.m.",
+        detail: "",
+        place: "Pool parking lot next to Cornerstone Park",
+        address: "215 N. Center Street, Gardner, KS 66030",
+        mapUrl: "",
+        calendarNote: "",
+      },
+      {
+        id: "signing-2026-12-13",
+        title: "Sign the petition in person",
+        start: "2026-12-13T13:00:00-06:00",
+        end: "2026-12-13T16:00:00-06:00",
+        timeLabel: "Sunday, December 13 · 1:00 p.m.–4:00 p.m.",
+        detail: "",
+        place: "Pool parking lot next to Cornerstone Park",
+        address: "215 N. Center Street, Gardner, KS 66030",
+        mapUrl: "",
+        calendarNote: "",
+      },
+      {
+        id: "signing-2026-12-15",
+        title: "Sign the petition in person, until the meeting ends",
+        start: "2026-12-15T18:40:00-06:00",
+        end: "2026-12-15T21:00:00-06:00",
+        timeLabel: "Tuesday, December 15 · 6:40 p.m. until the meeting ends",
+        detail: "Planning Commission hearing starts at 7:00 p.m.",
+        place: "Gardner City Hall",
+        address: "120 E. Main Street, Gardner, KS 66030",
+        mapUrl: "",
+        calendarNote:
+          "Until the meeting ends. The hearing starts at 7:00 p.m. This calendar event runs 6:40 p.m. to 9:00 p.m.",
+      },
+    ],
   };
 
   // Petition link — the only place to set it.
@@ -376,21 +411,47 @@
     });
   }
 
-  function signingMeeting() {
-    const start = String(SIGNING_EVENT.start || "").trim();
-    if (!start || Number.isNaN(new Date(start).getTime())) return null;
-    const place = [SIGNING_EVENT.parkName, SIGNING_EVENT.address]
+  function signingSessions() {
+    const list = Array.isArray(SIGNING_EVENT.sessions) ? SIGNING_EVENT.sessions : [];
+    return list.filter((session) => {
+      const start = String(session && session.start ? session.start : "").trim();
+      return start && !Number.isNaN(new Date(start).getTime());
+    });
+  }
+
+  function signingMapUrl(session) {
+    const explicit = String(session.mapUrl || "").trim();
+    if (explicit) return explicit;
+    const query = [session.place, session.address]
       .map((part) => String(part || "").trim())
       .filter(Boolean)
       .join(", ");
-    return {
-      id: SIGNING_EVENT.id || "petition-signing",
-      title: SIGNING_EVENT.title || "Sign the petition in person",
-      start: start,
-      durationMinutes: SIGNING_EVENT.durationMinutes || 120,
-      location: place,
-      description: SIGNING_EVENT.description || "In-person petition signing.",
-    };
+    if (!query) return "";
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+  }
+
+  function signingMeetings() {
+    return signingSessions().map((session) => {
+      const start = new Date(session.start);
+      const end = session.end ? new Date(session.end) : null;
+      const durationMinutes =
+        end && !Number.isNaN(end.getTime()) && end.getTime() > start.getTime()
+          ? Math.round((end.getTime() - start.getTime()) / 60000)
+          : session.durationMinutes || 120;
+      const place = [session.place, session.address]
+        .map((part) => String(part || "").trim())
+        .filter(Boolean)
+        .join(", ");
+      const note = String(session.calendarNote || "").trim();
+      return {
+        id: session.id || "petition-signing",
+        title: session.title || "Sign the petition in person",
+        start: String(session.start).trim(),
+        durationMinutes: durationMinutes,
+        location: place,
+        description: ["In-person petition signing.", note].filter(Boolean).join(" "),
+      };
+    });
   }
 
   function escapeHtml(value) {
@@ -401,52 +462,74 @@
       .replace(/"/g, "&quot;");
   }
 
-  function hydrateSigningDetails() {
-    const root = document.getElementById("signingDetails");
-    if (!root) return;
-    const meeting = signingMeeting();
-    if (!meeting) {
-      root.innerHTML = '<p class="action-summary">In-person signing details coming soon</p>';
-      return;
-    }
-    const when = new Intl.DateTimeFormat("en-US", {
+  function formatClock(date) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      hour: "numeric",
+      minute: "2-digit",
+    })
+      .format(date)
+      .replace(" AM", " a.m.")
+      .replace(" PM", " p.m.");
+  }
+
+  function formatSigningWhen(session) {
+    const label = String(session.timeLabel || "").trim();
+    if (label) return label;
+    const start = new Date(session.start);
+    const date = new Intl.DateTimeFormat("en-US", {
       timeZone: "America/Chicago",
       weekday: "long",
       month: "long",
       day: "numeric",
-      year: "numeric",
-      hour: "numeric",
-      minute: "2-digit",
-      timeZoneName: "short",
-    }).format(new Date(meeting.start));
-    const park = String(SIGNING_EVENT.parkName || "").trim();
-    const address = String(SIGNING_EVENT.address || "").trim();
-    const query = [park, address].filter(Boolean).join(", ");
-    const mapUrl =
-      String(SIGNING_EVENT.mapUrl || "").trim() ||
-      (query
-        ? "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query)
-        : "");
-    let where = "";
-    if (query) {
-      where = mapUrl
-        ? '<p class="signing-where"><a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(query) + "</a></p>"
-        : '<p class="signing-where">' + escapeHtml(query) + "</p>";
+    }).format(start);
+    const end = session.end ? new Date(session.end) : null;
+    if (!end || Number.isNaN(end.getTime())) return date + " · " + formatClock(start);
+    return date + " · " + formatClock(start) + "–" + formatClock(end);
+  }
+
+  function hydrateSigningDetails() {
+    const root = document.getElementById("signingDetails");
+    if (!root) return;
+    const sessions = signingSessions();
+    if (!sessions.length) {
+      root.innerHTML = '<p class="action-summary">In-person signing details coming soon</p>';
+      return;
     }
+    const eligibility = String(SIGNING_EVENT.eligibility || "").trim();
+    const moreDates = String(SIGNING_EVENT.moreDates || "").trim();
+    const cards = sessions.map((session) => {
+      const place = String(session.place || "").trim();
+      const address = String(session.address || "").trim();
+      const detail = String(session.detail || "").trim();
+      const mapUrl = signingMapUrl(session);
+      const locationText = [place, address].filter(Boolean).join(", ");
+      const location = locationText
+        ? mapUrl
+          ? '<p class="signing-where"><a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(locationText) + "</a></p>"
+          : '<p class="signing-where">' + escapeHtml(locationText) + "</p>"
+        : "";
+      const id = escapeHtml(session.id || "petition-signing");
+      return (
+        '<li class="signing-session">' +
+        '<p class="signing-when">' + escapeHtml(formatSigningWhen(session)) + "</p>" +
+        (detail ? '<p class="signing-detail">' + escapeHtml(detail) + "</p>" : "") +
+        location +
+        '<div class="signing-actions">' +
+        '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + id + '">Apple Calendar</a>' +
+        '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>' +
+        "</div>" +
+        "</li>"
+      );
+    }).join("");
     root.innerHTML =
-      '<p class="signing-when">' + escapeHtml(when) + "</p>" +
-      where +
-      '<p class="signing-cal-label">Add to calendar</p>' +
-      '<div class="timeline-actions timeline-calendar-actions">' +
-      '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + escapeHtml(meeting.id) + '">Apple Calendar</a>' +
-      '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + escapeHtml(meeting.id) + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>' +
-      "</div>";
+      (eligibility ? '<p class="signing-eligibility">' + escapeHtml(eligibility) + "</p>" : "") +
+      '<ul class="signing-sessions">' + cards + "</ul>" +
+      (moreDates ? '<p class="signing-more">' + escapeHtml(moreDates) + "</p>" : "");
   }
 
   function wireIcsAndGcalLinks() {
-    const meetings = MEETINGS.slice();
-    const signing = signingMeeting();
-    if (signing) meetings.push(signing);
+    const meetings = MEETINGS.slice().concat(signingMeetings());
     const byId = Object.fromEntries(meetings.map((m) => [m.id, m]));
     document.querySelectorAll("[data-gcal]").forEach((el) => {
       const id = el.getAttribute("data-gcal") || "";
