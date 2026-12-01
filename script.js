@@ -525,8 +525,8 @@
         (detail ? '<p class="signing-detail">' + escapeHtml(detail) + "</p>" : "") +
         location +
         '<div class="signing-actions">' +
-        '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + id + '" aria-label="Add to Apple Calendar">Apple</a>' +
-        '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer" aria-label="Add to Google Calendar">Google</a>' +
+        '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + id + '">Apple Calendar</a>' +
+        '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>' +
         "</div>" +
         "</li>"
       );
