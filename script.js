@@ -18,7 +18,7 @@
   const SIGNING_EVENT = {
     petitionTitle:
       "Prohibit High Impact Data Centers and Tier 2 and Tier 3 Battery Energy Storage Systems (B.E.S.S.)",
-    eligibility: "Who can sign: registered voters in Gardner",
+    eligibility: "",
     moreDates: "More dates may be added if we haven't received enough signatures.",
     homeSigningEmail: "",
     sessions: [
@@ -499,11 +499,6 @@
   }
 
   function hydratePetitionCopy() {
-    const title = String(SIGNING_EVENT.petitionTitle || "").trim();
-    document.querySelectorAll(".petition-official-title").forEach((el) => {
-      if (title) el.textContent = title;
-    });
-
     const introEl = document.getElementById("homeSigningIntro");
     if (introEl) {
       const email = String(SIGNING_EVENT.homeSigningEmail || "").trim();
