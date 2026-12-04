@@ -2260,6 +2260,19 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   font-size: 0.95rem;
   max-width: 60ch;
 }
+.signing-cta {
+  margin: 1rem 0 0;
+  max-width: 22rem;
+}
+.signing-cta .btn {
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+.btn-calendar.btn-large {
+  padding: 0.85rem 1.25rem;
+  font-size: 1rem;
+}
 .petition-request { margin-top: 2.5rem; }
 .petition-form:not([hidden]) {
   display: grid;
