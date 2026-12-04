@@ -9,6 +9,47 @@
     name: "Say No to the Gardner Data Center",
   };
 
+  // Rep email template — copy block on representatives.html and mailto: bodies.
+  const REP_EMAIL = {
+    subject: "Clare Road Rezoning Concerns – Case 26-303-02",
+    collectiveSalutation: "Dear Gardner Mayor, City Council and Planning Commission Members,",
+    letterBody:
+      "My name is [Name], and I live at [Address]. I am a registered voter and a member of the greater Gardner community.\n\n" +
+      "I am writing to express my concern about the request to rezone 460 acres along Clare Road from rural residential to M-1 (Restricted Industrial).\n\n" +
+      "I am not against growth or development. However, I believe development should be well planned, follow the city's adopted Comprehensive Plan and protect existing neighborhoods.\n\n" +
+      "Rezoning 460 acres without a clear development plan leaves too many questions unanswered. Residents deserve to understand what could be built, how it could affect traffic, noise, water and other infrastructure, and what protections will be in place for nearby homes.\n\n" +
+      "Therefore, I respectfully ask that you:\n" +
+      "- Deny the current M-1 rezoning request.\n" +
+      "- Require planned industrial zoning (MP-1) with a clear development plan and protections for neighboring properties if industrial development is considered.\n" +
+      "- Establish clear standards for where and how large-scale data centers can be developed in Gardner.\n\n" +
+      "Our community deserves responsible growth, transparency and a meaningful voice in decisions that will affect us for years to come.\n\n" +
+      "Please include my comments in the public record for this rezoning case.\n\n" +
+      "Thank you for your time and service to our community.\n\n" +
+      "Sincerely,\n\n" +
+      "[Full Name]\n" +
+      "[Street Address]\n" +
+      "[City, State, ZIP Code]",
+  };
+
+  function buildRepMailtoBody(addressee) {
+    const salutation =
+      addressee && addressee.trim()
+        ? "Dear " + addressee.trim() + ","
+        : REP_EMAIL.collectiveSalutation;
+    return salutation + "\n\n" + REP_EMAIL.letterBody;
+  }
+
+  function repEmailTemplateForCopy() {
+    return "Subject: " + REP_EMAIL.subject + "\n\n" + buildRepMailtoBody("");
+  }
+
+  function hydrateRepEmailTemplate() {
+    const meta = document.getElementById("templateSubject");
+    const body = document.getElementById("templateBody");
+    if (meta) meta.textContent = REP_EMAIL.subject;
+    if (body) body.textContent = buildRepMailtoBody("");
+  }
+
   // In-person petition signing. Edit only this object.
   // Each session needs start (ISO 8601 with a Central offset) before its calendar buttons show.
   // Leave sessions as [] to show "In-person signing details coming soon".
