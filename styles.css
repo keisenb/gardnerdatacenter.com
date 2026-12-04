@@ -2278,15 +2278,22 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   font-size: 0.95rem;
   max-width: 60ch;
 }
-.signing-alt {
-  margin-top: 2.25rem;
-  padding-top: 2rem;
+.take-action-page .section:not(.page-hero) + .section {
   border-top: 1px solid var(--color-border);
 }
-.signing-alt-title {
-  font-size: clamp(1.35rem, 3vw, 1.85rem);
-  margin: 0 0 0.55rem;
-  line-height: 1.2;
+.take-action-page .section-soft {
+  background: #eef0f4;
+}
+.take-action-page .section-action-cta {
+  padding-top: 2.75rem;
+  padding-bottom: 2.75rem;
+}
+.alternate-signing-block.petition-split {
+  max-width: none;
+}
+.alternate-signing-block.petition-split > .petition-split-copy h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  margin-bottom: 0.55rem;
 }
 .petition-split {
   display: grid;
@@ -2295,7 +2302,7 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   max-width: none;
 }
 @media (min-width: 900px) {
-  .signing-alt.petition-split {
+  .alternate-signing-block.petition-split {
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
     gap: 2rem 3.25rem;
     align-items: start;
@@ -2310,7 +2317,7 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   color: var(--color-text);
 }
 @media (min-width: 900px) {
-  .signing-alt .petition-split-lead {
+  .alternate-signing-block .petition-split-lead {
     max-width: none;
   }
 }

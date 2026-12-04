@@ -72,7 +72,7 @@ The December 15 hearing uses Central Standard Time (`-06:00`). Older May 2026 en
 
 ## Petition link
 
-The resident petition is signed in person. The site points people to the community Facebook group to find a time. The landowner protest petition is a separate step for owners within 1,000 feet of the site.
+The resident petition is signed in person. On Get Involved, the “Can’t make it to sign?” form opens the visitor’s email app with a pre-filled message to the addresses in `SIGNING_EVENT.petitionRequestEmail` in `script.js` (comma-separated for multiple people). No third-party email API. The landowner protest petition is a separate step for owners within 1,000 feet of the site.
 
 ## Deploying to Vercel
 

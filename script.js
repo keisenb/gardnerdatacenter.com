@@ -13,13 +13,15 @@
   // Each session needs start (ISO 8601 with a Central offset) before its calendar buttons show.
   // Leave sessions as [] to show "In-person signing details coming soon".
   // Shared fields: petitionTitle (reference/legal wording), eligibility, moreDates, homeSigningEmail
-  // homeSigningEmail: scheduling inbox for alternate signing times (leave "" until ready; never commit personal mail in git)
+  // petitionRequestEmail: comma-separated inbox(es) for the alternate-signing form (opens visitor mail app)
+  // homeSigningEmail: optional extra mailto line on the form (leave "" to hide)
   // Session fields: id, title, start, end, timeLabel, detail, place, address, mapUrl, calendarNote
   const SIGNING_EVENT = {
     petitionTitle:
       "Prohibit High Impact Data Centers and Tier 2 and Tier 3 Battery Energy Storage Systems (B.E.S.S.)",
     eligibility: "",
     moreDates: "More dates may be added if we haven't received enough signatures.",
+    petitionRequestEmail: "kyle.eisenbarger@gmail.com",
     homeSigningEmail: "",
     sessions: [
       {
@@ -806,24 +808,49 @@
         if (field && typeof field.focus === "function") field.focus();
         return;
       }
-      const button = petitionForm.querySelector('button[type="submit"]');
-      if (button) button.disabled = true;
-      try {
-        const response = await fetch("/api/petition-request", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(data),
-        });
-        if (!response.ok) throw new Error("request failed");
+      if (data.company) {
         petitionForm.hidden = true;
         if (thanks) thanks.hidden = false;
-      } catch (_err) {
+        return;
+      }
+      const notify = String(SIGNING_EVENT.petitionRequestEmail || "")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+      if (!notify.length) {
         if (formError) {
-          formError.textContent = "Something went wrong. Please try again.";
+          formError.textContent = "Scheduling is not set up yet. Use the signing times listed above or the Facebook group.";
           formError.hidden = false;
         }
-        if (button) button.disabled = false;
+        return;
       }
+      const subject = "Petition signing help request";
+      const body =
+        "Someone asked for help signing the petition in person.\n\n" +
+        "Name: " +
+        data.name +
+        "\n" +
+        "Property address: " +
+        data.address +
+        "\n" +
+        "Phone: " +
+        data.phone +
+        "\n" +
+        "Email: " +
+        (data.email || "(not provided)") +
+        "\n" +
+        "Best time: " +
+        (data.bestTime || "(not provided)");
+      const mailto =
+        "mailto:" +
+        notify.map((addr) => encodeURIComponent(addr).replace(/%40/g, "@")).join(",") +
+        "?subject=" +
+        encodeURIComponent(subject) +
+        "&body=" +
+        encodeURIComponent(body);
+      window.location.href = mailto;
+      petitionForm.hidden = true;
+      if (thanks) thanks.hidden = false;
     });
   }
 
