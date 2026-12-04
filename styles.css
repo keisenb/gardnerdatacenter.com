@@ -2289,12 +2289,6 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   padding-bottom: 2.75rem;
 }
 .signing-alt {
-  margin-top: 1.25rem;
-  margin-bottom: 0.35rem;
-  padding-top: 0;
-  border-top: none;
-}
-.signing-details--after-alt {
   margin-top: 2rem;
   padding-top: 2rem;
   border-top: 1px solid var(--color-border-strong);
