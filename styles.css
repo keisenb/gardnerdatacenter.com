@@ -2142,7 +2142,6 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
-#sign.action-block { max-width: none; }
 .petition-official-title {
   margin: 0 0 0.65rem;
   max-width: 52ch;
@@ -2187,7 +2186,10 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
     gap: 1rem;
   }
 }
-.event-card,
+#dec15-block.action-block,
+#sign.action-block {
+  max-width: none;
+}
 .signing-session {
   display: flex;
   flex-direction: column;
@@ -2199,41 +2201,31 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
 }
-.event-card {
-  max-width: 42rem;
+.signing-sessions--one {
   margin-top: 0.35rem;
 }
-.event-card-body {
-  margin: 0 0 1rem;
-  color: var(--color-text-muted);
-  font-size: 1.05rem;
-  line-height: 1.5;
+@media (min-width: 720px) {
+  .signing-sessions--one {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-.event-card-calendar,
-.signing-actions {
+.signing-detail--note {
+  margin-top: 0.15rem;
+  margin-bottom: 0.65rem;
+}
+.event-card-calendar {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0.5rem;
   margin-top: auto;
 }
-.event-card-calendar .btn,
-.signing-actions .btn {
+.event-card-calendar .btn {
   width: 100%;
   padding: 0.6rem 0.85rem;
   font-size: 0.88rem;
   white-space: normal;
   text-align: center;
-}
-@media (min-width: 520px) {
-  .event-card-calendar {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-  .event-card-calendar .btn {
-    width: auto;
-    flex: 1 1 12rem;
-  }
 }
 .signing-when {
   margin: 0;
