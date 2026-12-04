@@ -24,7 +24,9 @@
     { "source": "/background", "destination": "/", "permanent": true },
     { "source": "/background.html", "destination": "/", "permanent": true },
     { "source": "/faq", "destination": "/myths", "permanent": true },
-    { "source": "/faq.html", "destination": "/myths", "permanent": true }
+    { "source": "/faq.html", "destination": "/myths", "permanent": true },
+    { "source": "/cant-make-it", "destination": "/take-action", "permanent": false },
+    { "source": "/cant-make-it.html", "destination": "/take-action", "permanent": false }
   ],
   "headers": [
     {
@@ -50,6 +52,12 @@
     },
     {
       "source": "/take-action",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/cant-make-it",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
       ]

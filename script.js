@@ -9,11 +9,70 @@
     name: "Say No to the Gardner Data Center",
   };
 
+  // In-person petition signing. Edit only this object.
+  // Each session needs start (ISO 8601 with a Central offset) before its calendar buttons show.
+  // Leave sessions as [] to show "In-person signing details coming soon".
+  // Shared fields: petitionTitle (reference/legal wording), eligibility, moreDates, homeSigningEmail
+  // homeSigningEmail: optional extra mailto line on the form (leave "" to hide)
+  // Alternate-signing form submits to /api/petition-request (Resend; env vars in Vercel).
+  // Session fields: id, title, start, end, timeLabel, detail, place, address, mapUrl, calendarNote
+  const SIGNING_EVENT = {
+    petitionTitle:
+      "Prohibit High Impact Data Centers and Tier 2 and Tier 3 Battery Energy Storage Systems (B.E.S.S.)",
+    eligibility: "",
+    moreDates: "More dates may be added if we haven't received enough signatures.",
+    homeSigningEmail: "",
+    sessions: [
+      {
+        id: "signing-2026-12-12",
+        title: "Sign the petition in person",
+        start: "2026-12-12T10:00:00-06:00",
+        end: "2026-12-12T16:00:00-06:00",
+        timeLabel: "Sat, Dec 12",
+        detail: "10 a.m.–4 p.m.",
+        place: "Cornerstone Park pool lot",
+        address: "215 N. Center Street, Gardner, KS 66030",
+        mapUrl: "",
+        calendarNote: "",
+      },
+      {
+        id: "signing-2026-12-13",
+        title: "Sign the petition in person",
+        start: "2026-12-13T13:00:00-06:00",
+        end: "2026-12-13T16:00:00-06:00",
+        timeLabel: "Sun, Dec 13",
+        detail: "1–4 p.m.",
+        place: "Cornerstone Park pool lot",
+        address: "215 N. Center Street, Gardner, KS 66030",
+        mapUrl: "",
+        calendarNote: "",
+      },
+      {
+        id: "signing-2026-12-15",
+        title: "Sign the petition in person, until the meeting ends",
+        start: "2026-12-15T18:40:00-06:00",
+        end: "2026-12-15T21:00:00-06:00",
+        timeLabel: "Tue, Dec 15",
+        detail: "6:40 p.m. until the meeting ends",
+        place: "Gardner City Hall",
+        address: "120 E. Main Street, Gardner, KS 66030",
+        mapUrl: "",
+        calendarNote:
+          "Until the meeting ends. The hearing starts at 7:00 p.m. This calendar event runs 6:40 p.m. to 9:00 p.m.",
+      },
+    ],
+  };
+
   // Petition link — the only place to set it.
   // Leave "" until a URL exists. To turn the petition on, paste one https URL
   // here. Every [data-petition-slot] then becomes a "Join the petition" link.
   // While this stays "", those slots keep the static text "Petition coming soon".
   const PETITION_URL = "";
+
+  const CALENDAR_BTN = {
+    apple: "Add to Apple Calendar",
+    google: "Add to Google Calendar",
+  };
 
   let metaOutboundClicksWired = false;
 
@@ -172,7 +231,7 @@
       durationMinutes: 120,
       location: "Gardner City Hall, Gardner, KS",
       description:
-        "Public hearing on rezoning ~460 acres east of Clare Rd (W 178th–191st) from County RUR to M-1. Public comment is part of the record. Confirm the agenda on the City website.",
+        "Planning Commission public hearing on Case 26-303-02: rezoning about 460 acres east of Clare Rd (W 178th–191st) from County RUR to M-1 Industrial. A data center could still be permitted on M-1. Show up and speak so your comment is part of the record.\n\nGardner City Hall, 120 E. Main Street, Gardner, KS 66030. Hearing starts 7:00 p.m.; arrive early if you plan to speak. In-person petition signing is available at City Hall before and during the meeting.",
     },
   ];
 
@@ -221,12 +280,32 @@
       SITE.name +
       "\n" +
       SITE.url +
-      "\nMeetings: " +
+      "\nGet involved: " +
       SITE.url +
       "/take-action\nResources: " +
       SITE.url +
       "/resources"
     );
+  }
+
+  function buildSigningCalendarDescription(session) {
+    const lines = [
+      "Sign the petition to prohibit data centers in Gardner.",
+      "Must be signed in person by registered voters in Gardner.",
+    ];
+    const when = [String(session.timeLabel || "").trim(), String(session.detail || "").trim()]
+      .filter(Boolean)
+      .join(" · ");
+    if (when) lines.push(when);
+    const where = [String(session.place || "").trim(), String(session.address || "").trim()]
+      .filter(Boolean)
+      .join(", ");
+    if (where) lines.push(where);
+    const note = String(session.calendarNote || "").trim();
+    if (note) lines.push(note);
+    const legal = String(SIGNING_EVENT.petitionTitle || "").trim();
+    if (legal) lines.push("Petition topic: " + legal);
+    return lines.join("\n");
   }
 
   // Google Calendar "add event" template (same fields as .ics)
@@ -362,8 +441,155 @@
     });
   }
 
+  function signingSessions() {
+    const list = Array.isArray(SIGNING_EVENT.sessions) ? SIGNING_EVENT.sessions : [];
+    return list.filter((session) => {
+      const start = String(session && session.start ? session.start : "").trim();
+      return start && !Number.isNaN(new Date(start).getTime());
+    });
+  }
+
+  function signingMapUrl(session) {
+    const explicit = String(session.mapUrl || "").trim();
+    if (explicit) return explicit;
+    const query = [session.place, session.address]
+      .map((part) => String(part || "").trim())
+      .filter(Boolean)
+      .join(", ");
+    if (!query) return "";
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+  }
+
+  function signingMeetings() {
+    return signingSessions().map((session) => {
+      const start = new Date(session.start);
+      const end = session.end ? new Date(session.end) : null;
+      const durationMinutes =
+        end && !Number.isNaN(end.getTime()) && end.getTime() > start.getTime()
+          ? Math.round((end.getTime() - start.getTime()) / 60000)
+          : session.durationMinutes || 120;
+      const place = [session.place, session.address]
+        .map((part) => String(part || "").trim())
+        .filter(Boolean)
+        .join(", ");
+      return {
+        id: session.id || "petition-signing",
+        title: session.title || "Sign the petition in person",
+        start: String(session.start).trim(),
+        durationMinutes: durationMinutes,
+        location: place,
+        description: buildSigningCalendarDescription(session),
+      };
+    });
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatClock(date) {
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      hour: "numeric",
+      minute: "2-digit",
+    })
+      .format(date)
+      .replace(" AM", " a.m.")
+      .replace(" PM", " p.m.");
+  }
+
+  function formatSigningWhen(session) {
+    const label = String(session.timeLabel || "").trim();
+    if (label) return label;
+    const start = new Date(session.start);
+    const date = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Chicago",
+      weekday: "long",
+      month: "long",
+      day: "numeric",
+    }).format(start);
+    const end = session.end ? new Date(session.end) : null;
+    if (!end || Number.isNaN(end.getTime())) return date + " · " + formatClock(start);
+    return date + " · " + formatClock(start) + "–" + formatClock(end);
+  }
+
+  function hydratePetitionCopy() {
+    const introEl = document.getElementById("homeSigningIntro");
+    if (introEl) {
+      const email = String(SIGNING_EVENT.homeSigningEmail || "").trim();
+      if (email) {
+        introEl.hidden = false;
+        introEl.innerHTML =
+          "Or email " +
+          '<a href="mailto:' +
+          escapeHtml(email) +
+          '">' +
+          escapeHtml(email) +
+          "</a>" +
+          " to schedule an in-person signing time.";
+      } else {
+        introEl.textContent = "";
+        introEl.hidden = true;
+      }
+    }
+  }
+
+  function hydrateSigningDetails() {
+    const root = document.getElementById("signingDetails");
+    if (!root) return;
+    const sessions = signingSessions();
+    if (!sessions.length) {
+      root.innerHTML = '<p class="action-summary">In-person signing details coming soon</p>';
+      return;
+    }
+    const eligibility = String(SIGNING_EVENT.eligibility || "").trim();
+    const moreDates = String(SIGNING_EVENT.moreDates || "").trim();
+    const cards = sessions.map((session) => {
+      const place = String(session.place || "").trim();
+      const address = String(session.address || "").trim();
+      const detail = String(session.detail || "").trim();
+      const mapUrl = signingMapUrl(session);
+      const addressParts = address.split(",").map((part) => part.trim()).filter(Boolean);
+      const addressHtml = address
+        ? addressParts.length > 1
+          ? '<span class="signing-address">' + escapeHtml(addressParts[0]) + "</span>" +
+            '<span class="signing-address">' + escapeHtml(addressParts.slice(1).join(", ")) + "</span>"
+          : '<span class="signing-address">' + escapeHtml(address) + "</span>"
+        : "";
+      const locationInner =
+        (place ? '<span class="signing-place">' + escapeHtml(place) + "</span>" : "") +
+        addressHtml;
+      const location = locationInner
+        ? mapUrl
+          ? '<p class="signing-where"><a href="' + escapeHtml(mapUrl) + '" target="_blank" rel="noopener noreferrer">' + locationInner + "</a></p>"
+          : '<p class="signing-where">' + locationInner + "</p>"
+        : "";
+      const id = escapeHtml(session.id || "petition-signing");
+      return (
+        '<li class="signing-session">' +
+        '<p class="signing-when">' + escapeHtml(formatSigningWhen(session)) + "</p>" +
+        (detail ? '<p class="signing-detail">' + escapeHtml(detail) + "</p>" : "") +
+        location +
+        '<div class="event-card-calendar">' +
+        '<a href="#" class="btn btn-calendar btn-sm" data-ics="' + id + '">' + escapeHtml(CALENDAR_BTN.apple) + "</a>" +
+        '<a href="#" class="btn btn-calendar btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(CALENDAR_BTN.google) + "</a>" +
+        "</div>" +
+        "</li>"
+      );
+    }).join("");
+    root.innerHTML =
+      (eligibility ? '<p class="signing-eligibility">' + escapeHtml(eligibility) + "</p>" : "") +
+      '<ul class="signing-sessions">' + cards + "</ul>" +
+      (moreDates ? '<p class="signing-more">' + escapeHtml(moreDates) + "</p>" : "");
+  }
+
   function wireIcsAndGcalLinks() {
-    const byId = Object.fromEntries(MEETINGS.map((m) => [m.id, m]));
+    const meetings = MEETINGS.slice().concat(signingMeetings());
+    const byId = Object.fromEntries(meetings.map((m) => [m.id, m]));
     document.querySelectorAll("[data-gcal]").forEach((el) => {
       const id = el.getAttribute("data-gcal") || "";
       const m = byId[id];
@@ -413,6 +639,8 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       hydratePetitionSlots();
+      hydratePetitionCopy();
+      hydrateSigningDetails();
       hydrateTakeActionMeetingCallout();
       hydrateMeetingsTimelinePastState();
       buildBanner();
@@ -421,6 +649,8 @@
     });
   } else {
     hydratePetitionSlots();
+    hydratePetitionCopy();
+    hydrateSigningDetails();
     hydrateTakeActionMeetingCallout();
     hydrateMeetingsTimelinePastState();
     buildBanner();
@@ -532,6 +762,92 @@
   // Each <a class="rep-mailto"> starts with a plain mailto:email href
   // (so right-click → copy email, and JS-disabled users still get a
   // working email link). On load, JS rewrites the href to add subject and body.
+  const petitionForm = document.getElementById("petitionRequestForm");
+  if (petitionForm) {
+    const thanks = document.getElementById("petitionThanks");
+    const formError = document.getElementById("petitionFormError");
+    const showFieldError = (name, message) => {
+      const input = petitionForm.elements[name];
+      const el = petitionForm.querySelector('[data-error-for="' + name + '"]');
+      if (input) input.setAttribute("aria-invalid", message ? "true" : "false");
+      if (!el) return;
+      if (message) {
+        el.textContent = message;
+        el.hidden = false;
+      } else {
+        el.textContent = "";
+        el.hidden = true;
+      }
+    };
+    petitionForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (formError) formError.hidden = true;
+      const data = {
+        name: (petitionForm.elements.name.value || "").trim(),
+        address: (petitionForm.elements.address.value || "").trim(),
+        phone: (petitionForm.elements.phone.value || "").trim(),
+        email: (petitionForm.elements.email.value || "").trim(),
+        bestTime: (petitionForm.elements.bestTime.value || "").trim(),
+        company: (petitionForm.elements.company.value || "").trim(),
+      };
+      const phoneDigits = data.phone.replace(/\D/g, "");
+      let firstInvalid = "";
+      const checks = [
+        ["name", !data.name, "Enter your name."],
+        ["address", !data.address, "Enter your property address."],
+        ["phone", phoneDigits.length < 7 || phoneDigits.length > 15, phoneDigits.length ? "Enter a phone number with 7 to 15 digits." : "Enter a phone number."],
+        ["email", data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email), "Enter a valid email, or leave it blank."],
+      ];
+      checks.forEach(([key, bad, message]) => {
+        showFieldError(key, bad ? message : "");
+        if (bad && !firstInvalid) firstInvalid = key;
+      });
+      if (firstInvalid) {
+        const field = petitionForm.elements[firstInvalid];
+        if (field && typeof field.focus === "function") field.focus();
+        return;
+      }
+      if (data.company) {
+        petitionForm.hidden = true;
+        if (thanks) thanks.hidden = false;
+        return;
+      }
+      const button = petitionForm.querySelector('button[type="submit"]');
+      if (button) button.disabled = true;
+      try {
+        const response = await fetch("/api/petition-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        if (response.status === 503) {
+          if (formError) {
+            formError.textContent =
+              "Scheduling email is not configured yet. Try the signing times above or the Facebook group.";
+            formError.hidden = false;
+          }
+          return;
+        }
+        if (!response.ok) {
+          if (formError) {
+            formError.textContent = "Something went wrong. Please try again in a moment.";
+            formError.hidden = false;
+          }
+          return;
+        }
+        petitionForm.hidden = true;
+        if (thanks) thanks.hidden = false;
+      } catch (_err) {
+        if (formError) {
+          formError.textContent = "Something went wrong. Please try again in a moment.";
+          formError.hidden = false;
+        }
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+
   document.querySelectorAll(".rep-mailto").forEach((a) => {
     const original = a.getAttribute("href") || "";
     if (!original.startsWith("mailto:")) return;

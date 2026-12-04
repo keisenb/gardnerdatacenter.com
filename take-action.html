@@ -4,27 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <title>Get Involved — Case 26-303-02 | Gardner, KS</title>
-  <meta name="description" content="How to follow Case 26-303-02: plan to speak at the December 15, 2026 Planning Commission hearing, contact Gardner representatives, and watch for the protest petition." />
+  <title>Get Involved | Say No to the Gardner Data Center</title>
+  <meta name="description" content="Plan to speak at the December 15, 2026 Planning Commission hearing, sign the petition in person, contact Gardner representatives, and learn about the protest petition." />
   <meta name="keywords" content="Gardner rezoning, Case 26-303-02, Gardner Planning Commission public comment, protest petition" />
   <link rel="canonical" href="https://www.gardnerdatacenter.com/take-action" />
 
-  <meta property="og:title" content="Get Involved — Case 26-303-02" />
-  <meta property="og:description" content="How to follow Case 26-303-02: plan to speak at the December 15, 2026 Planning Commission hearing, contact Gardner representatives, and watch for the protest petition." />
+  <meta property="og:title" content="Get Involved | Say No to the Gardner Data Center" />
+  <meta property="og:description" content="Plan to speak at the December 15, 2026 Planning Commission hearing, sign the petition in person, contact Gardner representatives, and learn about the protest petition." />
   <meta property="og:type" content="article" />
   <meta property="og:url" content="https://www.gardnerdatacenter.com/take-action" />
   <meta property="og:image" content="https://www.gardnerdatacenter.com/logo.png?v=2026-05-03" />
   <meta property="og:image:alt" content="No M-1 industrial zoning" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Get Involved — Case 26-303-02" />
-  <meta name="twitter:description" content="Plan to speak at the December 15, 2026 Planning Commission hearing and contact Gardner representatives. Case 26-303-02." />
+  <meta name="twitter:title" content="Get Involved | Say No to the Gardner Data Center" />
+  <meta name="twitter:description" content="Plan to speak at the December 15 Planning Commission hearing, sign the petition in person, and contact Gardner representatives." />
   <meta name="twitter:image" content="https://www.gardnerdatacenter.com/logo.png?v=2026-05-03" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-11-27-reps" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-04-events-first" />
   <link rel="icon" type="image/png" href="logo.png?v=2026-05-03" />
 
   <!-- Privacy-friendly analytics by Plausible -->
@@ -82,65 +82,121 @@
   </header>
   <!-- END SHARED CHROME -->
 
-  <main id="main">
+  <main id="main" class="take-action-page">
 
     <section class="page-hero">
       <div class="container">
         <a href="index.html" class="back-link">&larr; Back to home</a>
         <h1>Get involved.</h1>
-        <p class="lede">The Planning Commission hearing is Dec 15. We need your help showing up, contacting your representatives who vote, and signing the petitions.</p>
+        <p class="lede">We need your help showing up, signing the petitions, and contacting your representatives.</p>
       </div>
     </section>
 
     <section class="section section-light" id="dec15">
       <div class="container">
+        <div class="action-block" id="dec15-block">
+          <h2>Attend the Planning Commission Hearing</h2>
+          <ul class="signing-sessions signing-sessions--one">
+            <li class="signing-session">
+              <p class="signing-when">Tue, Dec 15</p>
+              <p class="signing-detail">7:00 p.m.</p>
+              <p class="signing-where">
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Gardner%20City%20Hall%2C%20120%20E.%20Main%20Street%2C%20Gardner%2C%20KS%2066030" target="_blank" rel="noopener noreferrer">
+                  <span class="signing-place">Gardner City Hall</span>
+                  <span class="signing-address">120 E. Main Street</span>
+                  <span class="signing-address">Gardner, KS 66030</span>
+                </a>
+              </p>
+              <p class="signing-detail signing-detail--note">Rezoning hearing on 460 acres to M-1 Industrial. A data center could still go there. Show up and speak so your comment is part of the record.</p>
+              <div class="event-card-calendar">
+                <a href="#" class="btn btn-calendar btn-sm" data-ics="pc-hearing-2026-12-15">Add to Apple Calendar</a>
+                <a href="#" class="btn btn-calendar btn-sm" data-gcal="pc-hearing-2026-12-15" target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="sign">
+      <div class="container">
         <div class="action-block">
-          <h2>Dec 15, 7:00 p.m.</h2>
-          <p class="action-summary">Planning Commission hearing at Gardner City Hall. This is the hearing on rezoning 460 acres to M-1 Industrial. A data center could still go there. Show up and speak so your comment is part of the record.</p>
-          <div class="timeline-actions timeline-calendar-actions">
-            <a href="#" class="btn btn-ghost btn-sm" data-ics="pc-hearing-2026-12-15">Apple Calendar</a>
-            <a href="#" class="btn btn-ghost btn-sm" data-gcal="pc-hearing-2026-12-15" target="_blank" rel="noopener noreferrer">Google Calendar</a>
+          <h2>Sign the petition to prohibit data centers in Gardner</h2>
+          <p class="signing-requirement">Must be signed in person by registered voters in Gardner.</p>
+          <div id="signingDetails" class="signing-details"></div>
+
+          <div class="signing-alt petition-split alternate-signing-block" id="alternate-signing">
+            <div class="petition-split-copy">
+              <h3 class="signing-alt-title">Can&rsquo;t make it to sign?</h3>
+              <p class="petition-split-lead">Fill out the form and we will contact you to set up another in-person time to sign.</p>
+              <p class="petition-split-note" id="homeSigningIntro" hidden></p>
+            </div>
+            <div class="petition-split-form">
+              <form id="petitionRequestForm" class="petition-form petition-form--wide" method="post" action="/api/petition-request" novalidate>
+                <div class="petition-hp" aria-hidden="true">
+                  <label for="petitionCompany">Company</label>
+                  <input id="petitionCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+                <div class="petition-field">
+                  <label for="petitionName">Name</label>
+                  <input id="petitionName" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="petitionNameError" />
+                  <p class="petition-error" id="petitionNameError" data-error-for="name" role="alert" hidden></p>
+                </div>
+                <div class="petition-field">
+                  <label for="petitionPhone">Phone</label>
+                  <input id="petitionPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" aria-describedby="petitionPhoneError" />
+                  <p class="petition-error" id="petitionPhoneError" data-error-for="phone" role="alert" hidden></p>
+                </div>
+                <div class="petition-field petition-field--span2">
+                  <label for="petitionAddress">Property address</label>
+                  <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" aria-describedby="petitionAddressError" />
+                  <p class="petition-error" id="petitionAddressError" data-error-for="address" role="alert" hidden></p>
+                </div>
+                <div class="petition-field">
+                  <label for="petitionEmail">Email <span class="petition-optional">(optional)</span></label>
+                  <input id="petitionEmail" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="petitionEmailError" />
+                  <p class="petition-error" id="petitionEmailError" data-error-for="email" role="alert" hidden></p>
+                </div>
+                <div class="petition-field">
+                  <label for="petitionTime">Best time to reach you <span class="petition-optional">(optional)</span></label>
+                  <input id="petitionTime" name="bestTime" type="text" maxlength="120" />
+                </div>
+                <p class="petition-form-error" id="petitionFormError" role="alert" hidden></p>
+                <button class="btn btn-action btn-large" type="submit">Contact me to schedule signing</button>
+              </form>
+              <p class="petition-thanks" id="petitionThanks" hidden>Thanks. We will contact you to schedule a time to sign.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-soft">
+    <section class="section section-light section-action-cta" id="protest">
+      <div class="container">
+        <div class="action-block">
+          <h2>Own property within 1,000 feet?</h2>
+          <p class="action-summary">If you own property within 1,000 feet of the 460 acres, we need your help signing a protest petition. This will require more City Council members to vote yes on the rezoning. You do not need to live in Gardner.</p>
+          <p><a class="btn btn-action btn-large" href="mailto:kyle.eisenbarger@gmail.com">Contact us to learn more</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft section-action-cta" id="reps">
       <div class="container">
         <div class="action-block">
           <h2>Contact your representatives</h2>
           <p class="action-summary">Every email to the Planning Commission and City Council makes a difference.</p>
-          <p><a class="btn btn-ghost btn-large" href="representatives.html">Contact your representatives</a></p>
+          <p><a class="btn btn-action btn-large" href="representatives.html">Contact your representatives</a></p>
         </div>
       </div>
     </section>
 
-    <section class="section section-light">
-      <div class="container">
-        <div class="action-block" id="sign">
-          <h2>Sign the petition</h2>
-          <p class="action-summary">Gardner residents can sign a petition to prohibit data centers in town. This must be signed in person.</p>
-          <p><a class="btn btn-primary btn-large" href="https://www.facebook.com/groups/1553968829393597" target="_blank" rel="noopener noreferrer">Sign the petition</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-soft">
-      <div class="container">
-        <div class="action-block" id="protest">
-          <h2>Own land within 1,000 feet?</h2>
-          <p class="action-summary">If you believe you live within 1,000 feet of the 460 acre property, we need your help signing a protest petition. This will require more City Council members to vote yes on the rezoning. You do not need to live in Gardner.</p>
-          <p><a class="btn btn-ghost btn-large" href="mailto:kyle.eisenbarger@gmail.com">Contact us to learn more</a></p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-light">
+    <section class="section section-light section-action-cta" id="facebook">
       <div class="container">
         <div class="action-block">
           <h2>Join our Facebook group</h2>
           <p class="action-summary">Stay up to date on meetings, petitions, and new information.</p>
-          <p><a class="btn btn-ghost btn-large" href="https://www.facebook.com/groups/1553968829393597" target="_blank" rel="noopener noreferrer">Join our Facebook group</a></p>
+          <p><a class="btn btn-action btn-large" href="https://www.facebook.com/groups/1553968829393597" target="_blank" rel="noopener noreferrer">Join our Facebook group</a></p>
         </div>
       </div>
     </section>
@@ -167,6 +223,6 @@
   </footer>
   <!-- END SHARED FOOTER -->
 
-  <script src="script.js?v=2026-11-27-mail" defer></script>
+  <script src="script.js?v=2026-12-04-resend" defer></script>
 </body>
 </html>

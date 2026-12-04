@@ -52,6 +52,10 @@
   --color-header-surface: rgba(250, 246, 237, 0.94);
   /* Meeting rail: flat orange-terracotta strip (warmer than accent, no gradient) */
   --color-meeting-rail: #c8522a;
+  --color-meeting-rail-hover: #a8431f;
+  /* Filled CTAs (home, reps, Get Involved) — same orange as calendar accents */
+  --color-cta: var(--color-meeting-rail);
+  --color-cta-hover: var(--color-meeting-rail-hover);
 }
 
 /* Base ----------------------------------------------------- */
@@ -229,7 +233,7 @@ p { margin: 0 0 1rem; }
 }
 .primary-nav .nav-cta {
   margin-top: 0.75rem;
-  background: var(--color-accent);
+  background: var(--color-cta);
   color: #fff;
   text-align: center;
   border-radius: var(--radius-sm);
@@ -278,12 +282,18 @@ a.btn {
   font-size: 0.88rem;
 }
 
-.btn-primary {
-  background: var(--color-accent);
+.btn-primary,
+.btn-action {
+  background: var(--color-cta);
   color: #fff;
-  border-color: var(--color-accent);
+  border-color: var(--color-cta);
 }
-.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn-primary:hover,
+.btn-action:hover {
+  background: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
+  color: #fff;
+}
 
 .btn-ghost {
   background: transparent;
@@ -291,6 +301,18 @@ a.btn {
   border-color: var(--color-text);
 }
 .btn-ghost:hover { background: var(--color-text); color: var(--color-bg); }
+
+.btn-calendar {
+  background: transparent;
+  color: var(--color-meeting-rail);
+  border: 1px solid var(--color-meeting-rail);
+  font-weight: 600;
+}
+.btn-calendar:hover {
+  background: var(--color-meeting-rail);
+  color: #fff;
+  border-color: var(--color-meeting-rail);
+}
 
 /* Hero ----------------------------------------------------- */
 .hero {
@@ -845,7 +867,7 @@ a.btn {
     margin-left: 0.5rem;
     padding: 0.55rem 1rem;
   }
-  .primary-nav .nav-cta:hover { background: var(--color-accent-hover); }
+  .primary-nav .nav-cta:hover { background: var(--color-cta-hover); }
   .primary-nav .nav-donate {
     margin-top: 0;
     margin-left: 0.35rem;
@@ -1307,14 +1329,14 @@ a.btn {
   align-items: center;
   gap: 0.6rem;
   padding: 0.85rem 1.2rem;
-  background: var(--color-accent);
+  background: var(--color-cta);
   color: #fff;
   border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 0.98rem;
   transition: background 0.15s ease;
 }
-.bulk-email-link:hover { background: var(--color-accent-hover); }
+.bulk-email-link:hover { background: var(--color-cta-hover); }
 .bulk-email-link .arrow { transition: transform 0.15s ease; }
 .bulk-email-link:hover .arrow { transform: translateX(3px); }
 
@@ -2129,6 +2151,248 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.2;
+}
+.petition-official-title {
+  margin: 0 0 0.65rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.signing-requirement--hero {
+  margin-top: 0.35rem;
+}
+.petition-home-context { margin-bottom: 0.65rem; }
+.petition-home-context a { color: var(--color-text); font-weight: 700; border-bottom: 1px solid var(--color-border-strong); }
+.petition-form-intro {
+  margin: 0 0 1.1rem;
+  max-width: 42ch;
+  color: var(--color-text-muted);
+  font-size: 1.02rem;
+}
+#homeSigningIntro a {
+  color: var(--color-text);
+  font-weight: 700;
+  border-bottom: 1px solid var(--color-border-strong);
+}
+#homeSigningIntro a:hover { border-color: var(--color-text); }
+.signing-requirement {
+  margin: 0 0 1rem;
+  max-width: 52ch;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+.signing-details { margin: 0 0 1rem; }
+.signing-eligibility {
+  margin: 0 0 0.85rem;
+  font-weight: 700;
+}
+.signing-sessions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .signing-sessions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+#dec15-block.action-block,
+#sign.action-block {
+  max-width: none;
+}
+.signing-session {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-height: 100%;
+  padding: 1.15rem 1.2rem 1.2rem;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.signing-sessions--one {
+  margin-top: 0.35rem;
+}
+@media (min-width: 720px) {
+  .signing-sessions--one {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.signing-detail--note {
+  margin-top: 0.15rem;
+  margin-bottom: 0.35rem;
+}
+.event-card-calendar {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+.event-card-calendar .btn {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.88rem;
+  white-space: normal;
+  text-align: center;
+}
+.signing-when {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.signing-detail {
+  margin: 0.2rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+.signing-where { margin: 0.55rem 0 1rem; font-size: 0.98rem; line-height: 1.45; }
+.signing-where a {
+  display: grid;
+  gap: 0.15rem;
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.signing-where a:hover { color: var(--color-text); }
+.signing-place { font-weight: 700; }
+.signing-address { color: var(--color-text-muted); font-weight: 500; }
+.signing-where a .signing-place {
+  border-bottom: 1px solid var(--color-border-strong);
+}
+.signing-where a:hover .signing-place { border-color: var(--color-text); }
+.signing-more {
+  margin: 0.85rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  max-width: 60ch;
+}
+.take-action-page .section:not(.page-hero) + .section {
+  border-top: 1px solid var(--color-border);
+}
+.take-action-page .section-soft {
+  background: #eef0f4;
+}
+.take-action-page .section-action-cta {
+  padding-top: 2.75rem;
+  padding-bottom: 2.75rem;
+}
+.signing-alt {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border-strong);
+}
+.signing-alt-title {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
+.alternate-signing-block.petition-split {
+  max-width: none;
+}
+.petition-split {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  max-width: none;
+}
+@media (min-width: 900px) {
+  .alternate-signing-block.petition-split {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
+    gap: 2rem 3.25rem;
+    align-items: start;
+  }
+}
+.petition-split-lead {
+  margin: 0 0 0.75rem;
+  max-width: 42ch;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+@media (min-width: 900px) {
+  .alternate-signing-block .petition-split-lead {
+    max-width: none;
+  }
+}
+.petition-split-note {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--color-text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.petition-split-form .petition-form:not([hidden]) {
+  max-width: none;
+}
+.petition-split-form .petition-thanks {
+  max-width: 36rem;
+}
+.petition-form:not([hidden]) {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+}
+.petition-form--wide:not([hidden]) {
+  max-width: none;
+  gap: 0.85rem 1.1rem;
+}
+@media (min-width: 640px) {
+  .petition-form--wide:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.petition-form--wide .petition-field--span2,
+.petition-form--wide .petition-hp,
+.petition-form--wide .petition-form-error,
+.petition-form--wide > .btn {
+  grid-column: 1 / -1;
+}
+.petition-field { display: grid; gap: 0.35rem; }
+.petition-field label { font-weight: 600; }
+.petition-optional { font-weight: 400; color: var(--color-text-muted); }
+.petition-field input {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+}
+.petition-field input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+.petition-error,
+.petition-form-error {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.92rem;
+}
+.petition-thanks {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.petition-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 .ask-grid { grid-template-columns: 1fr; }
 @media (min-width: 700px) {
