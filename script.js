@@ -19,7 +19,7 @@
     petitionTitle:
       "Prohibit High Impact Data Centers and Tier 2 and Tier 3 Battery Energy Storage Systems (B.E.S.S.)",
     eligibility: "Who can sign: registered voters in Gardner",
-    moreDates: "More dates may be added after Dec 13 based on signature count.",
+    moreDates: "More dates may be added if we haven't received enough signatures.",
     homeSigningEmail: "",
     sessions: [
       {
