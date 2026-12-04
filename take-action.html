@@ -137,7 +137,7 @@
             <p class="petition-split-note" id="homeSigningIntro" hidden></p>
           </div>
           <div class="petition-split-form">
-            <form id="petitionRequestForm" class="petition-form petition-form--wide" novalidate>
+            <form id="petitionRequestForm" class="petition-form petition-form--wide" method="post" action="/api/petition-request" novalidate>
               <div class="petition-hp" aria-hidden="true">
                 <label for="petitionCompany">Company</label>
                 <input id="petitionCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
@@ -169,7 +169,7 @@
               <p class="petition-form-error" id="petitionFormError" role="alert" hidden></p>
               <button class="btn btn-action btn-large" type="submit">Contact me to schedule signing</button>
             </form>
-            <p class="petition-thanks" id="petitionThanks" hidden>Your email app should open with a pre-filled message. Send it so we can contact you to schedule a time to sign.</p>
+            <p class="petition-thanks" id="petitionThanks" hidden>Thanks. We will contact you to schedule a time to sign.</p>
           </div>
         </div>
       </div>
@@ -227,6 +227,6 @@
   </footer>
   <!-- END SHARED FOOTER -->
 
-  <script src="script.js?v=2026-12-03-mailto" defer></script>
+  <script src="script.js?v=2026-12-04-resend" defer></script>
 </body>
 </html>

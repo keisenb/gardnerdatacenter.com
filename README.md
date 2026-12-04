@@ -70,9 +70,28 @@ All meetings live in a single `MEETINGS` array near the top of `script.js`. Each
 
 The December 15 hearing uses Central Standard Time (`-06:00`). Older May 2026 entries stay in the array so the archive meetings page can still offer calendar files.
 
-## Petition link
+## Petition signing form (Resend)
 
-The resident petition is signed in person. On Get Involved, the “Can’t make it to sign?” form opens the visitor’s email app with a pre-filled message to the addresses in `SIGNING_EVENT.petitionRequestEmail` in `script.js` (comma-separated for multiple people). No third-party email API. The landowner protest petition is a separate step for owners within 1,000 feet of the site.
+The resident petition is signed in person. On Get Involved, **Can’t make it to sign?** posts to `/api/petition-request`, which sends email through [Resend](https://resend.com).
+
+### Resend
+
+1. Add and verify the domain **gardnerdatacenter.com** in the Resend dashboard (DNS records they provide).
+2. Create an API key with send access.
+
+### Vercel environment variables
+
+Set these on the **gardnerdatacenter-com** project for Production and Preview (do not commit values):
+
+| Variable | Example | Purpose |
+|----------|---------|---------|
+| `RESEND_API_KEY` | `re_…` | Resend API key |
+| `PETITION_FROM` | `Gardner Petition <petitions@gardnerdatacenter.com>` | Verified sender (must use your domain) |
+| `PETITION_NOTIFY_TO` | `one@example.com,two@example.com` | Who receives each form submission (comma-separated) |
+
+After changing env vars, redeploy production (or merge and let Vercel deploy). If any variable is missing, the form returns a friendly “not configured” message.
+
+The landowner protest petition within 1,000 feet is separate from this form.
 
 ## Deploying to Vercel
 
