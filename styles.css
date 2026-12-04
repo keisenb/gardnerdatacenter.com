@@ -52,6 +52,7 @@
   --color-header-surface: rgba(250, 246, 237, 0.94);
   /* Meeting rail: flat orange-terracotta strip (warmer than accent, no gradient) */
   --color-meeting-rail: #c8522a;
+  --color-meeting-rail-hover: #a8431f;
 }
 
 /* Base ----------------------------------------------------- */
@@ -302,6 +303,18 @@ a.btn {
   background: var(--color-meeting-rail);
   color: #fff;
   border-color: var(--color-meeting-rail);
+}
+
+.btn-action {
+  background: var(--color-meeting-rail);
+  color: #fff;
+  border: 1px solid var(--color-meeting-rail);
+  font-weight: 700;
+}
+.btn-action:hover {
+  background: var(--color-meeting-rail-hover);
+  border-color: var(--color-meeting-rail-hover);
+  color: #fff;
 }
 
 /* Hero ----------------------------------------------------- */
@@ -2267,18 +2280,43 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   font-size: 0.95rem;
   max-width: 60ch;
 }
-.signing-cta {
-  margin: 1rem 0 0;
-  max-width: 22rem;
+.petition-split {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: 1fr;
+  max-width: none;
 }
-.signing-cta .btn {
-  width: 100%;
-  white-space: normal;
-  text-align: center;
+@media (min-width: 900px) {
+  .petition-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 2.75rem;
+    align-items: start;
+  }
 }
-.btn-calendar.btn-large {
-  padding: 0.85rem 1.25rem;
+.petition-split-copy h2 {
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+  margin-bottom: 0.65rem;
+}
+.petition-split-lead {
+  margin: 0 0 0.75rem;
+  max-width: 34ch;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+.petition-split-note {
+  margin: 0;
+  max-width: 38ch;
+  color: var(--color-text-muted);
   font-size: 1rem;
+  line-height: 1.5;
+}
+.petition-split-form .petition-form:not([hidden]) {
+  max-width: none;
+}
+.petition-split-form .petition-thanks {
+  max-width: 36rem;
 }
 .petition-request { margin-top: 2.5rem; }
 .petition-form:not([hidden]) {

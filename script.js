@@ -503,17 +503,18 @@
     if (introEl) {
       const email = String(SIGNING_EVENT.homeSigningEmail || "").trim();
       if (email) {
+        introEl.hidden = false;
         introEl.innerHTML =
-          "Email " +
+          "Or email " +
           '<a href="mailto:' +
           escapeHtml(email) +
           '">' +
           escapeHtml(email) +
           "</a>" +
-          " to set up a time other than what is listed for us to get your signature at your home.";
+          " to schedule a home signing visit.";
       } else {
-        introEl.textContent =
-          "Use this form to set up a time other than what is listed for us to get your signature at your home.";
+        introEl.textContent = "";
+        introEl.hidden = true;
       }
     }
   }
