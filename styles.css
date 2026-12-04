@@ -2288,12 +2288,18 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   padding-top: 2.75rem;
   padding-bottom: 2.75rem;
 }
+.signing-alt {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border-strong);
+}
+.signing-alt-title {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
 .alternate-signing-block.petition-split {
   max-width: none;
-}
-.alternate-signing-block.petition-split > .petition-split-copy h2 {
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  margin-bottom: 0.55rem;
 }
 .petition-split {
   display: grid;
