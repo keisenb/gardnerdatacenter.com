@@ -68,6 +68,11 @@
   // While this stays "", those slots keep the static text "Petition coming soon".
   const PETITION_URL = "";
 
+  const CALENDAR_BTN = {
+    apple: "Add to Apple Calendar",
+    google: "Add to Google Calendar",
+  };
+
   let metaOutboundClicksWired = false;
 
   // =========================================================
@@ -554,9 +559,9 @@
         '<p class="signing-when">' + escapeHtml(formatSigningWhen(session)) + "</p>" +
         (detail ? '<p class="signing-detail">' + escapeHtml(detail) + "</p>" : "") +
         location +
-        '<div class="signing-actions">' +
-        '<a href="#" class="btn btn-ghost btn-sm" data-ics="' + id + '">Apple Calendar</a>' +
-        '<a href="#" class="btn btn-ghost btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer">Google Calendar</a>' +
+        '<div class="event-card-calendar">' +
+        '<a href="#" class="btn btn-calendar btn-sm" data-ics="' + id + '">' + escapeHtml(CALENDAR_BTN.apple) + "</a>" +
+        '<a href="#" class="btn btn-calendar btn-sm" data-gcal="' + id + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(CALENDAR_BTN.google) + "</a>" +
         "</div>" +
         "</li>"
       );
