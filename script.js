@@ -494,11 +494,10 @@
   }
 
   function hydratePetitionCopy() {
-    const titleEl = document.getElementById("petitionOfficialTitle");
     const title = String(SIGNING_EVENT.petitionTitle || "").trim();
-    if (titleEl && title) {
-      titleEl.textContent = title;
-    }
+    document.querySelectorAll(".petition-official-title").forEach((el) => {
+      if (title) el.textContent = title;
+    });
 
     const introEl = document.getElementById("homeSigningIntro");
     if (introEl) {

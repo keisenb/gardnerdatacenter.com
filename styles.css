@@ -2138,6 +2138,18 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   font-weight: 700;
   line-height: 1.45;
 }
+.petition-official-title--hero {
+  max-width: 54ch;
+  margin-top: 0.35rem;
+}
+.petition-home-context { margin-bottom: 0.65rem; }
+.petition-home-context a { color: var(--color-text); font-weight: 700; border-bottom: 1px solid var(--color-border-strong); }
+.petition-form-intro {
+  margin: 0 0 1.1rem;
+  max-width: 42ch;
+  color: var(--color-text-muted);
+  font-size: 1.02rem;
+}
 #homeSigningIntro a {
   color: var(--color-text);
   font-weight: 700;
