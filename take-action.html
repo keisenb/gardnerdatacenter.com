@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=2026-12-03-formsplit" />
+  <link rel="stylesheet" href="styles.css?v=2026-12-03-signalt" />
   <link rel="icon" type="image/png" href="logo.png?v=2026-05-03" />
 
   <!-- Privacy-friendly analytics by Plausible -->
@@ -118,26 +118,21 @@
       </div>
     </section>
 
-    <section class="section section-soft">
+    <section class="section section-soft" id="sign">
       <div class="container">
-        <div class="action-block" id="sign">
+        <div class="action-block">
           <h2>Sign the petition to prohibit data centers in Gardner</h2>
           <p class="signing-requirement">Must be signed in person by registered voters in Gardner.</p>
           <div id="signingDetails" class="signing-details"></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-light" id="home-signing">
-      <div class="container">
-        <div class="petition-split">
-          <div class="petition-split-copy">
-            <h2>Can&rsquo;t make it to sign?</h2>
-            <p class="petition-split-lead">Fill out the form and we will contact you to set up a different time to sign at your home.</p>
-            <p class="petition-split-note" id="homeSigningIntro" hidden></p>
-          </div>
-          <div class="petition-split-form petition-request">
-            <form id="petitionRequestForm" class="petition-form" method="post" action="/api/petition-request" novalidate>
+          <div class="signing-alt petition-split" id="alternate-signing">
+            <div class="petition-split-copy">
+              <h3 class="signing-alt-title">Can&rsquo;t make it to sign?</h3>
+              <p class="petition-split-lead">Fill out the form and we will contact you to set up another in-person time to sign.</p>
+              <p class="petition-split-note" id="homeSigningIntro" hidden></p>
+            </div>
+            <div class="petition-split-form">
+            <form id="petitionRequestForm" class="petition-form petition-form--wide" method="post" action="/api/petition-request" novalidate>
               <div class="petition-hp" aria-hidden="true">
                 <label for="petitionCompany">Company</label>
                 <input id="petitionCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
@@ -148,14 +143,14 @@
                 <p class="petition-error" id="petitionNameError" data-error-for="name" role="alert" hidden></p>
               </div>
               <div class="petition-field">
-                <label for="petitionAddress">Property address</label>
-                <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" aria-describedby="petitionAddressError" />
-                <p class="petition-error" id="petitionAddressError" data-error-for="address" role="alert" hidden></p>
-              </div>
-              <div class="petition-field">
                 <label for="petitionPhone">Phone</label>
                 <input id="petitionPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" aria-describedby="petitionPhoneError" />
                 <p class="petition-error" id="petitionPhoneError" data-error-for="phone" role="alert" hidden></p>
+              </div>
+              <div class="petition-field petition-field--span2">
+                <label for="petitionAddress">Property address</label>
+                <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" aria-describedby="petitionAddressError" />
+                <p class="petition-error" id="petitionAddressError" data-error-for="address" role="alert" hidden></p>
               </div>
               <div class="petition-field">
                 <label for="petitionEmail">Email <span class="petition-optional">(optional)</span></label>
@@ -167,9 +162,10 @@
                 <input id="petitionTime" name="bestTime" type="text" maxlength="120" />
               </div>
               <p class="petition-form-error" id="petitionFormError" role="alert" hidden></p>
-              <button class="btn btn-action btn-large" type="submit">Request a home signing visit</button>
+              <button class="btn btn-action btn-large" type="submit">Contact me to schedule signing</button>
             </form>
-            <p class="petition-thanks" id="petitionThanks" hidden>Thanks. We will contact you to schedule a home signing visit.</p>
+            <p class="petition-thanks" id="petitionThanks" hidden>Thanks. We will contact you to schedule a time to sign.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -227,6 +223,6 @@
   </footer>
   <!-- END SHARED FOOTER -->
 
-  <script src="script.js?v=2026-12-03-formsplit" defer></script>
+  <script src="script.js?v=2026-12-03-signalt" defer></script>
 </body>
 </html>

@@ -2280,6 +2280,16 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   font-size: 0.95rem;
   max-width: 60ch;
 }
+.signing-alt {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--color-border);
+}
+.signing-alt-title {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  margin: 0 0 0.55rem;
+  line-height: 1.2;
+}
 .petition-split {
   display: grid;
   gap: 2rem;
@@ -2287,23 +2297,24 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   max-width: none;
 }
 @media (min-width: 900px) {
-  .petition-split {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    gap: 2.75rem;
+  .signing-alt.petition-split {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
+    gap: 2rem 3.25rem;
     align-items: start;
   }
 }
-.petition-split-copy h2 {
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  margin-bottom: 0.65rem;
-}
 .petition-split-lead {
   margin: 0 0 0.75rem;
-  max-width: 34ch;
-  font-size: 1.08rem;
-  font-weight: 700;
+  max-width: 42ch;
+  font-size: 1.05rem;
+  font-weight: 600;
   line-height: 1.45;
   color: var(--color-text);
+}
+@media (min-width: 900px) {
+  .signing-alt .petition-split-lead {
+    max-width: none;
+  }
 }
 .petition-split-note {
   margin: 0;
@@ -2318,11 +2329,25 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
 .petition-split-form .petition-thanks {
   max-width: 36rem;
 }
-.petition-request { margin-top: 2.5rem; }
 .petition-form:not([hidden]) {
   display: grid;
   gap: 1rem;
   max-width: 36rem;
+}
+.petition-form--wide:not([hidden]) {
+  max-width: none;
+  gap: 0.85rem 1.1rem;
+}
+@media (min-width: 640px) {
+  .petition-form--wide:not([hidden]) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.petition-form--wide .petition-field--span2,
+.petition-form--wide .petition-hp,
+.petition-form--wide .petition-form-error,
+.petition-form--wide > .btn {
+  grid-column: 1 / -1;
 }
 .petition-field { display: grid; gap: 0.35rem; }
 .petition-field label { font-weight: 600; }

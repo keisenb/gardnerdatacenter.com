@@ -13,7 +13,7 @@
   // Each session needs start (ISO 8601 with a Central offset) before its calendar buttons show.
   // Leave sessions as [] to show "In-person signing details coming soon".
   // Shared fields: petitionTitle, eligibility, moreDates, homeSigningEmail
-  // homeSigningEmail: scheduling inbox for at-home signatures (leave "" until ready; never commit personal mail in git)
+  // homeSigningEmail: scheduling inbox for alternate signing times (leave "" until ready; never commit personal mail in git)
   // Session fields: id, title, start, end, timeLabel, detail, place, address, mapUrl, calendarNote
   const SIGNING_EVENT = {
     petitionTitle:
@@ -511,7 +511,7 @@
           '">' +
           escapeHtml(email) +
           "</a>" +
-          " to schedule a home signing visit.";
+          " to schedule an in-person signing time.";
       } else {
         introEl.textContent = "";
         introEl.hidden = true;
