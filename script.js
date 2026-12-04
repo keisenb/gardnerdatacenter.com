@@ -12,11 +12,15 @@
   // In-person petition signing. Edit only this object.
   // Each session needs start (ISO 8601 with a Central offset) before its calendar buttons show.
   // Leave sessions as [] to show "In-person signing details coming soon".
-  // Shared fields: eligibility, moreDates
+  // Shared fields: petitionTitle, eligibility, moreDates, homeSigningEmail
+  // homeSigningEmail: scheduling inbox for at-home signatures (leave "" until ready; never commit personal mail in git)
   // Session fields: id, title, start, end, timeLabel, detail, place, address, mapUrl, calendarNote
   const SIGNING_EVENT = {
+    petitionTitle:
+      "Prohibit High Impact Data Centers and Tier 2 and Tier 3 Battery Energy Storage Systems (B.E.S.S.)",
     eligibility: "Who can sign: registered voters in Gardner",
     moreDates: "More dates may be added after Dec 13 based on signature count.",
+    homeSigningEmail: "",
     sessions: [
       {
         id: "signing-2026-12-12",
@@ -443,13 +447,14 @@
         .filter(Boolean)
         .join(", ");
       const note = String(session.calendarNote || "").trim();
+      const petitionTitle = String(SIGNING_EVENT.petitionTitle || "").trim();
       return {
         id: session.id || "petition-signing",
         title: session.title || "Sign the petition in person",
         start: String(session.start).trim(),
         durationMinutes: durationMinutes,
         location: place,
-        description: ["In-person petition signing.", note].filter(Boolean).join(" "),
+        description: ["In-person petition signing.", petitionTitle, note].filter(Boolean).join(" "),
       };
     });
   }
@@ -486,6 +491,32 @@
     const end = session.end ? new Date(session.end) : null;
     if (!end || Number.isNaN(end.getTime())) return date + " · " + formatClock(start);
     return date + " · " + formatClock(start) + "–" + formatClock(end);
+  }
+
+  function hydratePetitionCopy() {
+    const titleEl = document.getElementById("petitionOfficialTitle");
+    const title = String(SIGNING_EVENT.petitionTitle || "").trim();
+    if (titleEl && title) {
+      titleEl.textContent = title;
+    }
+
+    const introEl = document.getElementById("homeSigningIntro");
+    if (introEl) {
+      const email = String(SIGNING_EVENT.homeSigningEmail || "").trim();
+      if (email) {
+        introEl.innerHTML =
+          "Email " +
+          '<a href="mailto:' +
+          escapeHtml(email) +
+          '">' +
+          escapeHtml(email) +
+          "</a>" +
+          " to set up a time other than what is listed for us to get your signature at your home.";
+      } else {
+        introEl.textContent =
+          "Use this form to set up a time other than what is listed for us to get your signature at your home.";
+      }
+    }
   }
 
   function hydrateSigningDetails() {
@@ -589,6 +620,7 @@
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
       hydratePetitionSlots();
+      hydratePetitionCopy();
       hydrateSigningDetails();
       hydrateTakeActionMeetingCallout();
       hydrateMeetingsTimelinePastState();
@@ -598,6 +630,7 @@
     });
   } else {
     hydratePetitionSlots();
+    hydratePetitionCopy();
     hydrateSigningDetails();
     hydrateTakeActionMeetingCallout();
     hydrateMeetingsTimelinePastState();
