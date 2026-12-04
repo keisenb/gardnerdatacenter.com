@@ -12,7 +12,7 @@
   // In-person petition signing. Edit only this object.
   // Each session needs start (ISO 8601 with a Central offset) before its calendar buttons show.
   // Leave sessions as [] to show "In-person signing details coming soon".
-  // Shared fields: petitionTitle, eligibility, moreDates, homeSigningEmail
+  // Shared fields: petitionTitle (reference/legal wording), eligibility, moreDates, homeSigningEmail
   // homeSigningEmail: scheduling inbox for alternate signing times (leave "" until ready; never commit personal mail in git)
   // Session fields: id, title, start, end, timeLabel, detail, place, address, mapUrl, calendarNote
   const SIGNING_EVENT = {
@@ -230,7 +230,7 @@
       durationMinutes: 120,
       location: "Gardner City Hall, Gardner, KS",
       description:
-        "Public hearing on rezoning ~460 acres east of Clare Rd (W 178th–191st) from County RUR to M-1. Public comment is part of the record. Confirm the agenda on the City website.",
+        "Planning Commission public hearing on Case 26-303-02: rezoning about 460 acres east of Clare Rd (W 178th–191st) from County RUR to M-1 Industrial. A data center could still be permitted on M-1. Show up and speak so your comment is part of the record.\n\nGardner City Hall, 120 E. Main Street, Gardner, KS 66030. Hearing starts 7:00 p.m.; arrive early if you plan to speak. In-person petition signing is available at City Hall before and during the meeting.",
     },
   ];
 
@@ -279,12 +279,32 @@
       SITE.name +
       "\n" +
       SITE.url +
-      "\nMeetings: " +
+      "\nGet involved: " +
       SITE.url +
       "/take-action\nResources: " +
       SITE.url +
       "/resources"
     );
+  }
+
+  function buildSigningCalendarDescription(session) {
+    const lines = [
+      "Sign the petition to prohibit data centers in Gardner.",
+      "Must be signed in person by registered voters in Gardner.",
+    ];
+    const when = [String(session.timeLabel || "").trim(), String(session.detail || "").trim()]
+      .filter(Boolean)
+      .join(" · ");
+    if (when) lines.push(when);
+    const where = [String(session.place || "").trim(), String(session.address || "").trim()]
+      .filter(Boolean)
+      .join(", ");
+    if (where) lines.push(where);
+    const note = String(session.calendarNote || "").trim();
+    if (note) lines.push(note);
+    const legal = String(SIGNING_EVENT.petitionTitle || "").trim();
+    if (legal) lines.push("Petition topic: " + legal);
+    return lines.join("\n");
   }
 
   // Google Calendar "add event" template (same fields as .ics)
@@ -451,15 +471,13 @@
         .map((part) => String(part || "").trim())
         .filter(Boolean)
         .join(", ");
-      const note = String(session.calendarNote || "").trim();
-      const petitionTitle = String(SIGNING_EVENT.petitionTitle || "").trim();
       return {
         id: session.id || "petition-signing",
         title: session.title || "Sign the petition in person",
         start: String(session.start).trim(),
         durationMinutes: durationMinutes,
         location: place,
-        description: ["In-person petition signing.", petitionTitle, note].filter(Boolean).join(" "),
+        description: buildSigningCalendarDescription(session),
       };
     });
   }
