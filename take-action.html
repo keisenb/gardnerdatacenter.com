@@ -123,55 +123,51 @@
         <div class="action-block">
           <h2>Sign the petition to prohibit data centers in Gardner</h2>
           <p class="signing-requirement">Must be signed in person by registered voters in Gardner.</p>
-          <div id="signingDetails" class="signing-details"></div>
-        </div>
-      </div>
-    </section>
 
-    <section class="section section-light" id="alternate-signing">
-      <div class="container">
-        <div class="action-block petition-split alternate-signing-block">
-          <div class="petition-split-copy">
-            <h2>Can&rsquo;t make it to sign?</h2>
-            <p class="petition-split-lead">Fill out the form and we will contact you to set up another in-person time to sign.</p>
-            <p class="petition-split-note" id="homeSigningIntro" hidden></p>
-          </div>
-          <div class="petition-split-form">
-            <form id="petitionRequestForm" class="petition-form petition-form--wide" method="post" action="/api/petition-request" novalidate>
-              <div class="petition-hp" aria-hidden="true">
-                <label for="petitionCompany">Company</label>
-                <input id="petitionCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
-              </div>
-              <div class="petition-field">
-                <label for="petitionName">Name</label>
-                <input id="petitionName" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="petitionNameError" />
-                <p class="petition-error" id="petitionNameError" data-error-for="name" role="alert" hidden></p>
-              </div>
-              <div class="petition-field">
-                <label for="petitionPhone">Phone</label>
-                <input id="petitionPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" aria-describedby="petitionPhoneError" />
-                <p class="petition-error" id="petitionPhoneError" data-error-for="phone" role="alert" hidden></p>
-              </div>
-              <div class="petition-field petition-field--span2">
-                <label for="petitionAddress">Property address</label>
-                <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" aria-describedby="petitionAddressError" />
-                <p class="petition-error" id="petitionAddressError" data-error-for="address" role="alert" hidden></p>
-              </div>
-              <div class="petition-field">
-                <label for="petitionEmail">Email <span class="petition-optional">(optional)</span></label>
-                <input id="petitionEmail" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="petitionEmailError" />
-                <p class="petition-error" id="petitionEmailError" data-error-for="email" role="alert" hidden></p>
-              </div>
-              <div class="petition-field">
-                <label for="petitionTime">Best time to reach you <span class="petition-optional">(optional)</span></label>
-                <input id="petitionTime" name="bestTime" type="text" maxlength="120" />
-              </div>
-              <p class="petition-form-error" id="petitionFormError" role="alert" hidden></p>
-              <button class="btn btn-action btn-large" type="submit">Contact me to schedule signing</button>
-            </form>
-            <p class="petition-thanks" id="petitionThanks" hidden>Thanks. We will contact you to schedule a time to sign.</p>
+          <div class="signing-alt petition-split alternate-signing-block" id="alternate-signing">
+            <div class="petition-split-copy">
+              <h3 class="signing-alt-title">Can&rsquo;t make it to sign?</h3>
+              <p class="petition-split-lead">Fill out the form and we will contact you to set up another in-person time to sign.</p>
+              <p class="petition-split-note" id="homeSigningIntro" hidden></p>
+            </div>
+            <div class="petition-split-form">
+              <form id="petitionRequestForm" class="petition-form petition-form--wide" method="post" action="/api/petition-request" novalidate>
+                <div class="petition-hp" aria-hidden="true">
+                  <label for="petitionCompany">Company</label>
+                  <input id="petitionCompany" name="company" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+                <div class="petition-field">
+                  <label for="petitionName">Name</label>
+                  <input id="petitionName" name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby="petitionNameError" />
+                  <p class="petition-error" id="petitionNameError" data-error-for="name" role="alert" hidden></p>
+                </div>
+                <div class="petition-field">
+                  <label for="petitionPhone">Phone</label>
+                  <input id="petitionPhone" name="phone" type="tel" autocomplete="tel" required maxlength="40" aria-describedby="petitionPhoneError" />
+                  <p class="petition-error" id="petitionPhoneError" data-error-for="phone" role="alert" hidden></p>
+                </div>
+                <div class="petition-field petition-field--span2">
+                  <label for="petitionAddress">Property address</label>
+                  <input id="petitionAddress" name="address" type="text" autocomplete="street-address" required maxlength="200" aria-describedby="petitionAddressError" />
+                  <p class="petition-error" id="petitionAddressError" data-error-for="address" role="alert" hidden></p>
+                </div>
+                <div class="petition-field">
+                  <label for="petitionEmail">Email <span class="petition-optional">(optional)</span></label>
+                  <input id="petitionEmail" name="email" type="email" autocomplete="email" maxlength="200" aria-describedby="petitionEmailError" />
+                  <p class="petition-error" id="petitionEmailError" data-error-for="email" role="alert" hidden></p>
+                </div>
+                <div class="petition-field">
+                  <label for="petitionTime">Best time to reach you <span class="petition-optional">(optional)</span></label>
+                  <input id="petitionTime" name="bestTime" type="text" maxlength="120" />
+                </div>
+                <p class="petition-form-error" id="petitionFormError" role="alert" hidden></p>
+                <button class="btn btn-action btn-large" type="submit">Contact me to schedule signing</button>
+              </form>
+              <p class="petition-thanks" id="petitionThanks" hidden>Thanks. We will contact you to schedule a time to sign.</p>
             </div>
           </div>
+
+          <div id="signingDetails" class="signing-details signing-details--after-alt"></div>
         </div>
       </div>
     </section>
