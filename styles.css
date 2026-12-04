@@ -233,7 +233,7 @@ p { margin: 0 0 1rem; }
 }
 .primary-nav .nav-cta {
   margin-top: 0.75rem;
-  background: var(--color-accent);
+  background: var(--color-cta);
   color: #fff;
   text-align: center;
   border-radius: var(--radius-sm);
@@ -282,12 +282,18 @@ a.btn {
   font-size: 0.88rem;
 }
 
-.btn-primary {
-  background: var(--color-accent);
+.btn-primary,
+.btn-action {
+  background: var(--color-cta);
   color: #fff;
-  border-color: var(--color-accent);
+  border-color: var(--color-cta);
 }
-.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn-primary:hover,
+.btn-action:hover {
+  background: var(--color-cta-hover);
+  border-color: var(--color-cta-hover);
+  color: #fff;
+}
 
 .btn-ghost {
   background: transparent;
@@ -306,18 +312,6 @@ a.btn {
   background: var(--color-meeting-rail);
   color: #fff;
   border-color: var(--color-meeting-rail);
-}
-
-.btn-action {
-  background: var(--color-meeting-rail);
-  color: #fff;
-  border: 1px solid var(--color-meeting-rail);
-  font-weight: 700;
-}
-.btn-action:hover {
-  background: var(--color-meeting-rail-hover);
-  border-color: var(--color-meeting-rail-hover);
-  color: #fff;
 }
 
 /* Hero ----------------------------------------------------- */
@@ -873,7 +867,7 @@ a.btn {
     margin-left: 0.5rem;
     padding: 0.55rem 1rem;
   }
-  .primary-nav .nav-cta:hover { background: var(--color-accent-hover); }
+  .primary-nav .nav-cta:hover { background: var(--color-cta-hover); }
   .primary-nav .nav-donate {
     margin-top: 0;
     margin-left: 0.35rem;
@@ -1335,14 +1329,14 @@ a.btn {
   align-items: center;
   gap: 0.6rem;
   padding: 0.85rem 1.2rem;
-  background: var(--color-accent);
+  background: var(--color-cta);
   color: #fff;
   border-radius: var(--radius-sm);
   font-weight: 700;
   font-size: 0.98rem;
   transition: background 0.15s ease;
 }
-.bulk-email-link:hover { background: var(--color-accent-hover); }
+.bulk-email-link:hover { background: var(--color-cta-hover); }
 .bulk-email-link .arrow { transition: transform 0.15s ease; }
 .bulk-email-link:hover .arrow { transform: translateX(3px); }
 
@@ -2234,7 +2228,7 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
 }
 .signing-detail--note {
   margin-top: 0.15rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 0.35rem;
 }
 .event-card-calendar {
   display: flex;
@@ -2242,6 +2236,7 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
   align-items: stretch;
   gap: 0.5rem;
   margin-top: auto;
+  padding-top: 0.85rem;
 }
 .event-card-calendar .btn {
   width: 100%;
