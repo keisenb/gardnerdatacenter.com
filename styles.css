@@ -53,6 +53,9 @@
   /* Meeting rail: flat orange-terracotta strip (warmer than accent, no gradient) */
   --color-meeting-rail: #c8522a;
   --color-meeting-rail-hover: #a8431f;
+  /* Filled CTAs (home, reps, Get Involved) — same orange as calendar accents */
+  --color-cta: var(--color-meeting-rail);
+  --color-cta-hover: var(--color-meeting-rail-hover);
 }
 
 /* Base ----------------------------------------------------- */
