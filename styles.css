@@ -2203,7 +2203,7 @@ body:not(.is-archive-schedule) .meetings-schedule .timeline-item.is-past .timeli
     gap: 1rem;
   }
 }
-#dec15-block.action-block,
+#hearing-block.action-block,
 #sign.action-block {
   max-width: none;
 }
