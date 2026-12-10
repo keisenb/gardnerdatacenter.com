@@ -252,10 +252,10 @@
         "Had been listed as a possible Council vote on rezoning. After Beale withdrew, confirm whether this item remains on the agenda. City agenda is the official source. Listing from gardnerdatacenter.com (community archive).",
     },
     {
-      id: "pc-hearing-2026-01-26",
+      id: "pc-hearing-2027-01-25",
       title:
         "Gardner Planning Commission public hearing: Case 26-303-02 (M-1 rezoning)",
-      start: "2026-01-26T19:00:00-06:00",
+      start: "2027-01-25T19:00:00-06:00",
       durationMinutes: 120,
       location: "Gardner City Hall, Gardner, KS",
       description:
@@ -291,7 +291,7 @@
         "</span>" +
         "</span>"
       : '<span class="urgent-banner-text">' +
-        '<a class="urgent-banner-link" href="take-action.html#hearing">Attend the Jan 26 Planning Commission hearing</a>' +
+        '<a class="urgent-banner-link" href="take-action.html#hearing">Attend the Jan 25 Planning Commission hearing</a>' +
         "</span>";
     slot.appendChild(wrap);
 

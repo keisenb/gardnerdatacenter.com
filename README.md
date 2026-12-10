@@ -1,6 +1,6 @@
 # Gardner M-1 Rezoning (Case 26-303-02)
 
-A simple, fast, mobile-first static website about a request to rezone about **460 acres** east of Clare Road, between W 178th St and 191st St, from Johnson County **RUR** to City of Gardner **M-1** (Restricted Industrial). **Case 26-303-02** is a straight M-1 request: no development plan has been submitted with it. The Gardner Planning Commission public hearing is **Monday, January 26, 2026, at 7:00 p.m.** at Gardner City Hall (rescheduled from December 15—confirm on the City's agenda).
+A simple, fast, mobile-first static website about a request to rezone about **460 acres** east of Clare Road, between W 178th St and 191st St, from Johnson County **RUR** to City of Gardner **M-1** (Restricted Industrial). **Case 26-303-02** is a straight M-1 request: no development plan has been submitted with it. The Gardner Planning Commission public hearing is **Monday, January 25, 2027, at 7:00 p.m.** at Gardner City Hall (rescheduled from December 15—confirm on the City's agenda).
 
 Pages from the May 2026 data center debate — the old homepage, proposal, myths, resources, and meeting timeline — live under **Archive**. Those pages describe the earlier proposal, which was withdrawn.
 
@@ -68,7 +68,7 @@ All meetings live in a single `MEETINGS` array near the top of `script.js`. Each
 1. Edit the `MEETINGS` array in `script.js`.
 2. Reflect a current hearing on `take-action.html`. The `data-ics="<id>"` attribute on each calendar link wires up to the `MEETINGS` array. The May 2026 timeline stays on `archive-meetings-2026-05.html`.
 
-The January 26, 2026 hearing uses Central Standard Time (`-06:00`). Signing dates live in `SIGNING_EVENT` in the same file. Older May 2026 entries stay in the `MEETINGS` array so the archive meetings page can still offer calendar files.
+The January 25, 2027 hearing uses Central Standard Time (`-06:00`). Signing dates live in `SIGNING_EVENT` in the same file. Older May 2026 entries stay in the `MEETINGS` array so the archive meetings page can still offer calendar files.
 
 ## Petition signing form (Resend)
 
