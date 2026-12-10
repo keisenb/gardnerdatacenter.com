@@ -88,19 +88,6 @@
         mapUrl: "",
         calendarNote: "",
       },
-      {
-        id: "signing-2026-12-15",
-        title: "Sign the petition in person, until the meeting ends",
-        start: "2026-12-15T18:40:00-06:00",
-        end: "2026-12-15T21:00:00-06:00",
-        timeLabel: "Tue, Dec 15",
-        detail: "6:40 p.m. until the meeting ends",
-        place: "Gardner City Hall",
-        address: "120 E. Main Street, Gardner, KS 66030",
-        mapUrl: "",
-        calendarNote:
-          "Until the meeting ends. The hearing starts at 7:00 p.m. This calendar event runs 6:40 p.m. to 9:00 p.m.",
-      },
     ],
   };
 
@@ -265,14 +252,14 @@
         "Had been listed as a possible Council vote on rezoning. After Beale withdrew, confirm whether this item remains on the agenda. City agenda is the official source. Listing from gardnerdatacenter.com (community archive).",
     },
     {
-      id: "pc-hearing-2026-12-15",
+      id: "pc-hearing-2026-01-26",
       title:
         "Gardner Planning Commission public hearing: Case 26-303-02 (M-1 rezoning)",
-      start: "2026-12-15T19:00:00-06:00",
+      start: "2026-01-26T19:00:00-06:00",
       durationMinutes: 120,
       location: "Gardner City Hall, Gardner, KS",
       description:
-        "Planning Commission public hearing on Case 26-303-02: rezoning about 460 acres east of Clare Rd (W 178th–191st) from County RUR to M-1 Industrial. A data center could still be permitted on M-1. Show up and speak so your comment is part of the record.\n\nGardner City Hall, 120 E. Main Street, Gardner, KS 66030. Hearing starts 7:00 p.m.; arrive early if you plan to speak. In-person petition signing is available at City Hall before and during the meeting.",
+        "Planning Commission public hearing on Case 26-303-02: rezoning about 460 acres east of Clare Rd (W 178th–191st) from County RUR to M-1 Industrial. A data center could still be permitted on M-1. Show up and speak so your comment is part of the record.\n\nGardner City Hall, 120 E. Main Street, Gardner, KS 66030. Hearing starts 7:00 p.m.; arrive early if you plan to speak. Rescheduled from the December 15, 2026 date—confirm on the City's published Planning Commission agenda before you go.",
     },
   ];
 
@@ -304,7 +291,7 @@
         "</span>" +
         "</span>"
       : '<span class="urgent-banner-text">' +
-        '<a class="urgent-banner-link" href="take-action.html#dec15">Attend the Hearing On Dec 15th</a>' +
+        '<a class="urgent-banner-link" href="take-action.html#hearing">Attend the Jan 26 Planning Commission hearing</a>' +
         "</span>";
     slot.appendChild(wrap);
 

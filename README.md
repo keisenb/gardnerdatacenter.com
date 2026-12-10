@@ -1,6 +1,6 @@
 # Gardner M-1 Rezoning (Case 26-303-02)
 
-A simple, fast, mobile-first static website about a request to rezone about **460 acres** east of Clare Road, between W 178th St and 191st St, from Johnson County **RUR** to City of Gardner **M-1** (Restricted Industrial). **Case 26-303-02** is a straight M-1 request: no development plan has been submitted with it. The Gardner Planning Commission public hearing is **Tuesday, December 15, 2026, at 7:00 p.m.** at Gardner City Hall.
+A simple, fast, mobile-first static website about a request to rezone about **460 acres** east of Clare Road, between W 178th St and 191st St, from Johnson County **RUR** to City of Gardner **M-1** (Restricted Industrial). **Case 26-303-02** is a straight M-1 request: no development plan has been submitted with it. The Gardner Planning Commission public hearing is **Monday, January 26, 2026, at 7:00 p.m.** at Gardner City Hall (rescheduled from December 15—confirm on the City's agenda).
 
 Pages from the May 2026 data center debate — the old homepage, proposal, myths, resources, and meeting timeline — live under **Archive**. Those pages describe the earlier proposal, which was withdrawn.
 
@@ -36,7 +36,7 @@ Then visit `http://localhost:8000` (or the port your server prints).
 ```
 .
 ├── index.html                      # Home — Case 26-303-02
-├── take-action.html                # Get Involved, including the Dec 15 hearing
+├── take-action.html                # Get Involved, including the Planning Commission hearing
 ├── representatives.html            # Mayor / Council / Planning Commission / County Commissioner
 ├── archive.html                    # May 2026 archive hub
 ├── archive-home-2026-05.html       # May 2026 homepage
@@ -59,7 +59,7 @@ Then visit `http://localhost:8000` (or the port your server prints).
 
 The header, urgent banner placeholder (`#urgentBanner`), nav, and footer are **duplicated** in each HTML file between the comments `<!-- BEGIN SHARED CHROME -->` / `<!-- END SHARED CHROME -->` and `<!-- BEGIN SHARED FOOTER -->` / `<!-- END SHARED FOOTER -->`. Current pages use Home, Get Involved, and Contact Your Reps. Archive is only a footer link, and it opens the earlier site (`archive-home-2026-05.html`), which keeps the old navigation. `/meetings` redirects to Get Involved.
 
-The **top banner** is built by `buildBanner()` in `script.js`. On current pages it is a short link to the December 15 hearing. Pages with `is-legacy-site` keep the earlier banner.
+The **top banner** is built by `buildBanner()` in `script.js`. On current pages it is a short link to the Planning Commission hearing. Pages with `is-legacy-site` keep the earlier banner.
 
 ## Updating meeting dates
 
@@ -68,7 +68,7 @@ All meetings live in a single `MEETINGS` array near the top of `script.js`. Each
 1. Edit the `MEETINGS` array in `script.js`.
 2. Reflect a current hearing on `take-action.html`. The `data-ics="<id>"` attribute on each calendar link wires up to the `MEETINGS` array. The May 2026 timeline stays on `archive-meetings-2026-05.html`.
 
-The December 15 hearing uses Central Standard Time (`-06:00`). Older May 2026 entries stay in the array so the archive meetings page can still offer calendar files.
+The January 26, 2026 hearing uses Central Standard Time (`-06:00`). Signing dates live in `SIGNING_EVENT` in the same file. Older May 2026 entries stay in the `MEETINGS` array so the archive meetings page can still offer calendar files.
 
 ## Petition signing form (Resend)
 
@@ -118,7 +118,7 @@ vercel --prod # production deploy
 Current copy lives on `index.html` and `take-action.html`. May 2026 pages are linked from the footer Archive.
 
 - **Headlines / hero copy** — `index.html`, `class="hero"`.
-- **Dec 15 hearing** — `take-action.html`. The May 2026 timeline is `archive-meetings-2026-05.html`.
+- **Planning Commission hearing** — `take-action.html` (`#hearing`). The May 2026 timeline is `archive-meetings-2026-05.html`.
 - **Get Involved** — `take-action.html`.
 - **The Proposal, Myths, Resources** — archive pages. Each one starts with the May 2026 notice.
 - **Archive hub** — `archive.html`.
