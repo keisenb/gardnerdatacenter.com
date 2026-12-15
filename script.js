@@ -63,32 +63,7 @@
     eligibility: "",
     moreDates: "More dates may be added if we haven't received enough signatures.",
     homeSigningEmail: "",
-    sessions: [
-      {
-        id: "signing-2026-12-12",
-        title: "Sign the petition in person",
-        start: "2026-12-12T10:00:00-06:00",
-        end: "2026-12-12T16:00:00-06:00",
-        timeLabel: "Sat, Dec 12",
-        detail: "10 a.m.–4 p.m.",
-        place: "Cornerstone Park pool parking lot",
-        address: "215 N. Center Street, Gardner, KS 66030",
-        mapUrl: "",
-        calendarNote: "",
-      },
-      {
-        id: "signing-2026-12-13",
-        title: "Sign the petition in person",
-        start: "2026-12-13T13:00:00-06:00",
-        end: "2026-12-13T16:00:00-06:00",
-        timeLabel: "Sun, Dec 13",
-        detail: "1–4 p.m.",
-        place: "Cornerstone Park pool parking lot",
-        address: "215 N. Center Street, Gardner, KS 66030",
-        mapUrl: "",
-        calendarNote: "",
-      },
-    ],
+     sessions: [],
   };
 
   // Petition link — the only place to set it.
@@ -469,11 +444,23 @@
     });
   }
 
+  function signingSessionEndMs(session) {
+    const start = new Date(session.start);
+    if (session.end) {
+      const end = new Date(session.end);
+      if (!Number.isNaN(end.getTime())) return end.getTime();
+    }
+    const durationMinutes = session.durationMinutes || 120;
+    return start.getTime() + durationMinutes * 60 * 1000;
+  }
+
   function signingSessions() {
     const list = Array.isArray(SIGNING_EVENT.sessions) ? SIGNING_EVENT.sessions : [];
+    const now = Date.now();
     return list.filter((session) => {
       const start = String(session && session.start ? session.start : "").trim();
-      return start && !Number.isNaN(new Date(start).getTime());
+      if (!start || Number.isNaN(new Date(start).getTime())) return false;
+      return signingSessionEndMs(session) > now;
     });
   }
 
@@ -571,7 +558,8 @@
     if (!root) return;
     const sessions = signingSessions();
     if (!sessions.length) {
-      root.innerHTML = '<p class="action-summary">In-person signing details coming soon</p>';
+      root.innerHTML =
+        '<p class="action-summary">No public signing times are listed right now. Use the form below and we&rsquo;ll contact you to set up an in-person signing time.</p>';
       return;
     }
     const eligibility = String(SIGNING_EVENT.eligibility || "").trim();
